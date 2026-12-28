@@ -1,0 +1,41 @@
+{
+  "timezone": "Asia/Shanghai",
+  "date_window_days": 2,
+  "platforms": [
+    "YouTube",
+    "Bilibili",
+    "Reddit",
+    "Hacker News",
+    "X",
+    "知乎",
+    "小红书",
+    "抖音"
+  ],
+  "paths": {
+    "data": "data",
+    "charts": "charts",
+    "reports": "reports",
+    "docs": "docs"
+  },
+  "desktop": {
+    "enabled": true,
+    "dir": "",
+    "latest_alias": "AI模型与Agent日报-最新.docx"
+  },
+  "github": {
+    "owner": "",
+    "repo": "ai-model-radar",
+    "branch": "main",
+    "visibility": "public",
+    "auto_create": true,
+    "pages": true,
+    "token_env": "GITHUB_TOKEN",
+    "remote_name": "origin",
+    "description": "Daily AI model and agent radar: releases, benchmarks, pricing and community sentiment."
+  },
+  "charts": {
+    "max_benchmark_charts": 3,
+    "max_version_charts": 3,
+    "max_models_in_chart": 10
+  }
+}

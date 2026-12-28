@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "date": "2026-12-28",
+  "demo": true,
+  "window": {
+    "from": "2026-12-26",
+    "to": "2026-12-28"
+  },
+  "highlights": [
+    {
+      "title": "示例：Aether 3 把上下文窗口翻倍到 1M，但输入涨价的代价需要单独看",
+      "detail": "本条目是流程演示数据：上下文从 512K 提升到 1M，样例输入价格从 $0.90 调整到 $1.20 / 百万 tokens；SWE-bench Verified 样例分数从 74.6 升到 78.2。",
+      "why_it_matters": "上下文和基准都变强并不代表单位任务成本下降，版本对比必须同时展示能力、价格和口径。",
+      "kind": "model",
+      "source_ids": ["S1", "S2", "S3"]
+    },
+    {
+      "title": "示例：Qilian-V4 用开放权重覆盖 256K 上下文，价格仍保持在低位",
+      "detail": "本条目是流程演示数据：样例输入价格 $0.28 / 百万 tokens，上下文 256K，并给出三项独立基准。",
+      "why_it_matters": "开放权重与低价格会改变团队的自部署与成本评估方式，但需要区分标价与实际推理吞吐。",
+      "kind": "model",
+      "source_ids": ["S4", "S5"]
+    },
+    {
+      "title": "示例：Agent 产品开始把“浏览器 + 桌面操作 + 长期记忆”打包成同一套工作流",
+      "detail": "演示矩阵中，Forge Agent 2 与 Aether Operator 分别在代码执行与桌面/浏览器能力上更强；这一表述仅用于验证图表排版。",
+      "why_it_matters": "Agent 的差异越来越体现在可验证的执行环境与权限边界，而不是单次对话能力。",
+      "kind": "agent",
+      "source_ids": ["S7", "S8"]
+    },
+    {
+      "title": "示例：社区对长上下文和价格上涨的评价呈明显分化",
+      "detail": "演示样本中，视频平台更愿意赞美能力提升，开发者社区更关注价格和基准口径；样本均为虚构，仅用于检查情绪分布图。",
+      "why_it_matters": "同一发布在不同平台的评价可能相反，日报应展示样本量、平台差异和原文链接。",
+      "kind": "community",
+      "source_ids": ["S2"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Aether 3 release notes",
+      "publisher": "Aether Labs",
+      "url": "https://example.com/aether/release-3",
+      "published_at": "2026-12-27",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S2",
+      "title": "Independent model evaluation snapshot",
+      "publisher": "Example Benchmarks",
+      "url": "https://example.com/benchmarks/2026-12-27",
+      "published_at": "2026-12-27",
+      "retrieved_at": "2026-12-28",
+      "source_type": "independent",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S3",
+      "title": "Aether 2.5 model card",
+      "publisher": "Aether Labs",
+      "url": "https://example.com/aether/model-2-5",
+      "published_at": "2026-10-08",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S4",
+      "title": "Qilian-V4 open weights announcement",
+      "publisher": "Qilian AI",
+      "url": "https://example.com/qilian/v4",
+      "published_at": "2026-12-26",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S5",
+      "title": "Qilian-V4 technical report",
+      "publisher": "Qilian AI",
+      "url": "https://example.com/qilian/v4-report",
+      "published_at": "2026-12-26",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S6",
+      "title": "Qilian-V3.5 technical report",
+      "publisher": "Qilian AI",
+      "url": "https://example.com/qilian/v3-5-report",
+      "published_at": "2026-09-18",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S7",
+      "title": "Forge Agent 2 launch",
+      "publisher": "Forge Labs",
+      "url": "https://example.com/forge/agent-2",
+      "published_at": "2026-12-27",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S8",
+      "title": "Aether Operator product page",
+      "publisher": "Aether Labs",
+      "url": "https://example.com/aether/operator",
+      "published_at": "2026-12-26",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S9",
+      "title": "Qilian Studio release",
+      "publisher": "Qilian AI",
+      "url": "https://example.com/qilian/studio",
+      "published_at": "2026-12-24",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S10",
+      "title": "Lumen Tasks changelog",
+      "publisher": "Lumen",
+      "url": "https://example.com/lumen/tasks",
+      "published_at": "2026-12-20",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    },
+    {
+      "id": "S11",
+      "title": "Lumen-2 Pro model card",
+      "publisher": "Lumen",
+      "url": "https://example.com/lumen/pro-2",
+      "published_at": "2026-12-20",
+      "retrieved_at": "2026-12-28",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "演示来源"
+    }
+  ],
+  "models": [
+    {
+      "id": "aether-3",
+      "name": "Aether 3",
+      "vendor": "Aether Labs",
+      "region": "international",
+      "release_date": "2026-12-27",
+      "is_new": true,
+      "access": "api",
+      "summary": "演示数据：上下文翻倍、推理与工具调用增强；价格同步上调。",
+      "source_ids": ["S1", "S2"],
+      "specs": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 64000,
+        "input_price_usd_per_m": 1.2,
+        "output_price_usd_per_m": 6.0,
+        "multimodal": ["text", "image", "audio"],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 78.2, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 51.3, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 82.1, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 71.4, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ],
+      "changes": [
+        {"metric": "上下文窗口", "from": "512K", "to": "1M"},
+        {"metric": "输入价格", "from": "$0.90/M", "to": "$1.20/M"}
+      ]
+    },
+    {
+      "id": "aether-2-5",
+      "name": "Aether 2.5",
+      "vendor": "Aether Labs",
+      "region": "international",
+      "release_date": "2026-10-08",
+      "is_new": false,
+      "access": "api",
+      "summary": "演示数据：上一代中杯版本，作为 Aether 3 的对照组。",
+      "source_ids": ["S3", "S2"],
+      "specs": {
+        "context_tokens": 512000,
+        "max_output_tokens": 32000,
+        "input_price_usd_per_m": 0.9,
+        "output_price_usd_per_m": 4.5,
+        "multimodal": ["text", "image"],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 74.6, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 44.2, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 79.8, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 68.0, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ]
+    },
+    {
+      "id": "qilian-v4",
+      "name": "Qilian-V4",
+      "vendor": "Qilian AI",
+      "region": "cn",
+      "release_date": "2026-12-26",
+      "is_new": true,
+      "access": "open_weights",
+      "summary": "演示数据：开放权重，256K 上下文，面向代码与 Agent 任务优化。",
+      "source_ids": ["S4", "S5", "S2"],
+      "specs": {
+        "context_tokens": 256000,
+        "max_output_tokens": 32768,
+        "input_price_usd_per_m": 0.28,
+        "output_price_usd_per_m": 1.12,
+        "multimodal": ["text"],
+        "open_weights": true,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 76.9, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 48.0, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 81.2, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 73.5, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ],
+      "changes": [
+        {"metric": "上下文窗口", "from": "128K", "to": "256K"},
+        {"metric": "输入价格", "from": "$0.14/M", "to": "$0.28/M"}
+      ]
+    },
+    {
+      "id": "qilian-v3-5",
+      "name": "Qilian-V3.5",
+      "vendor": "Qilian AI",
+      "region": "cn",
+      "release_date": "2026-09-18",
+      "is_new": false,
+      "access": "open_weights",
+      "summary": "演示数据：上一代开放权重版本，作为 Qilian-V4 的对照组。",
+      "source_ids": ["S6", "S2"],
+      "specs": {
+        "context_tokens": 128000,
+        "max_output_tokens": 16384,
+        "input_price_usd_per_m": 0.14,
+        "output_price_usd_per_m": 0.56,
+        "multimodal": ["text"],
+        "open_weights": true,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 72.1, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 40.5, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 78.4, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 69.2, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ]
+    },
+    {
+      "id": "lumen-2-pro",
+      "name": "Lumen-2 Pro",
+      "vendor": "Lumen",
+      "region": "international",
+      "release_date": "2026-12-20",
+      "is_new": true,
+      "access": "closed",
+      "summary": "演示数据：2M 上下文和多模态旗舰，价格显著更高。",
+      "source_ids": ["S11", "S2"],
+      "specs": {
+        "context_tokens": 2000000,
+        "max_output_tokens": 65536,
+        "input_price_usd_per_m": 2.5,
+        "output_price_usd_per_m": 15.0,
+        "multimodal": ["text", "image", "audio", "video"],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 79.4, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 53.0, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 84.2, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 70.1, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ]
+    },
+    {
+      "id": "aster-7",
+      "name": "Aster-7",
+      "vendor": "Aster AI",
+      "region": "cn",
+      "release_date": "2026-12-18",
+      "is_new": true,
+      "access": "api",
+      "summary": "演示数据：中等上下文、低价 API，偏通用助手与工具调用。",
+      "source_ids": ["S2"],
+      "specs": {
+        "context_tokens": 200000,
+        "max_output_tokens": 32768,
+        "input_price_usd_per_m": 0.35,
+        "output_price_usd_per_m": 1.4,
+        "multimodal": ["text", "image"],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {"name": "SWE-bench Verified", "score": 75.3, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "Terminal-Bench 2.0", "score": 46.1, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "agentic"},
+        {"name": "GPQA Diamond", "score": 80.5, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"},
+        {"name": "LiveCodeBench", "score": 72.3, "unit": "%", "source_id": "S2", "source_type": "independent", "setting": "no tools"}
+      ]
+    }
+  ],
+  "version_comparisons": [
+    {
+      "id": "aether-2-5-to-3",
+      "family": "Aether",
+      "from_version": "Aether 2.5",
+      "to_version": "Aether 3",
+      "released_at": "2026-12-27",
+      "source_ids": ["S1", "S2", "S3"],
+      "insight": "演示说明：上下文与基准提升，同时输入价格上升；适合看能力/成本组合而非单看柱高。",
+      "metrics": [
+        {"name": "上下文窗口", "previous": 512000, "current": 1000000, "unit": "tokens", "higher_is_better": true},
+        {"name": "SWE-bench Verified", "previous": 74.6, "current": 78.2, "unit": "%", "higher_is_better": true},
+        {"name": "输入价格（USD/百万 tokens）", "previous": 0.9, "current": 1.2, "unit": "USD/M", "higher_is_better": false},
+        {"name": "Terminal-Bench 2.0", "previous": 44.2, "current": 51.3, "unit": "%", "higher_is_better": true}
+      ]
+    },
+    {
+      "id": "qilian-v3-5-to-v4",
+      "family": "Qilian",
+      "from_version": "Qilian-V3.5",
+      "to_version": "Qilian-V4",
+      "released_at": "2026-12-26",
+      "source_ids": ["S4", "S5", "S6", "S2"],
+      "insight": "演示说明：上下文翻倍、基准提升，但价格也翻倍；开放权重部署仍需计入推理吞吐成本。",
+      "metrics": [
+        {"name": "上下文窗口", "previous": 128000, "current": 256000, "unit": "tokens", "higher_is_better": true},
+        {"name": "SWE-bench Verified", "previous": 72.1, "current": 76.9, "unit": "%", "higher_is_better": true},
+        {"name": "输入价格（USD/百万 tokens）", "previous": 0.14, "current": 0.28, "unit": "USD/M", "higher_is_better": false},
+        {"name": "LiveCodeBench", "previous": 69.2, "current": 73.5, "unit": "%", "higher_is_better": true}
+      ]
+    }
+  ],
+  "agent_updates": [
+    {
+      "id": "forge-agent-2",
+      "name": "Forge Agent 2",
+      "vendor": "Forge Labs",
+      "category": "coding_agent",
+      "released_at": "2026-12-27",
+      "is_new": true,
+      "summary": "演示数据：强化代码仓库级执行、长任务状态保持和自测回路。",
+      "highlights": [
+        "演示：支持更长的仓库级任务，并保留执行日志",
+        "演示：引入结果自检与失败回滚"
+      ],
+      "source_ids": ["S7"]
+    },
+    {
+      "id": "aether-operator",
+      "name": "Aether Operator",
+      "vendor": "Aether Labs",
+      "category": "computer_use",
+      "released_at": "2026-12-26",
+      "is_new": true,
+      "summary": "演示数据：面向桌面与浏览器的操作型 Agent，强调权限确认与屏幕轨迹回放。",
+      "highlights": [
+        "演示：浏览器与桌面应用统一控制",
+        "演示：高风险操作需要显式确认"
+      ],
+      "source_ids": ["S8"]
+    },
+    {
+      "id": "qilian-studio",
+      "name": "Qilian Studio",
+      "vendor": "Qilian AI",
+      "category": "agent_platform",
+      "released_at": "2026-12-24",
+      "is_new": true,
+      "summary": "演示数据：面向团队的 Agent 编排平台，支持多 Agent 与工具权限分组。",
+      "highlights": [
+        "演示：工作流级监控与回放",
+        "演示：模型与工具的统一配额管理"
+      ],
+      "source_ids": ["S9"]
+    },
+    {
+      "id": "lumen-tasks",
+      "name": "Lumen Tasks",
+      "vendor": "Lumen",
+      "category": "assistant",
+      "released_at": "2026-12-20",
+      "is_new": false,
+      "summary": "演示数据：把文档、网页与邮件任务汇总到统一执行队列。",
+      "highlights": [
+        "演示：定时任务和审批流",
+        "演示：跨应用上下文记忆"
+      ],
+      "source_ids": ["S10"]
+    }
+  ],
+  "agent_matrix": {
+    "features": [
+      {"id": "coding", "label": "代码开发"},
+      {"id": "browser", "label": "浏览器"},
+      {"id": "desktop", "label": "桌面操作"},
+      {"id": "memory", "label": "长期记忆"},
+      {"id": "multi_agent", "label": "多 Agent"},
+      {"id": "enterprise", "label": "企业管控"}
+    ],
+    "agents": [
+      {
+        "name": "Forge Agent 2",
+        "vendor": "Forge Labs",
+        "is_new": true,
+        "source_ids": ["S7"],
+        "values": {"coding": 2, "browser": 1, "desktop": 0, "memory": 2, "multi_agent": 1, "enterprise": 2}
+      },
+      {
+        "name": "Aether Operator",
+        "vendor": "Aether Labs",
+        "is_new": true,
+        "source_ids": ["S8"],
+        "values": {"coding": 1, "browser": 2, "desktop": 2, "memory": 1, "multi_agent": 1, "enterprise": 2}
+      },
+      {
+        "name": "Qilian Studio",
+        "vendor": "Qilian AI",
+        "is_new": true,
+        "source_ids": ["S9"],
+        "values": {"coding": 2, "browser": 2, "desktop": 1, "memory": 2, "multi_agent": 2, "enterprise": 1}
+      },
+      {
+        "name": "Lumen Tasks",
+        "vendor": "Lumen",
+        "is_new": false,
+        "source_ids": ["S10"],
+        "values": {"coding": 1, "browser": 2, "desktop": 1, "memory": 1, "multi_agent": 1, "enterprise": 2}
+      },
+      {
+        "name": "Aster Agent",
+        "vendor": "Aster AI",
+        "is_new": false,
+        "values": {"coding": 2, "browser": 1, "desktop": 0, "memory": 1, "multi_agent": 0, "enterprise": 1}
+      }
+    ]
+  },
+  "community": {
+    "items": [
+      {
+        "id": "yt-aether3-review",
+        "platform": "YouTube",
+        "title": "示例：Aether 3 长上下文档真实体验",
+        "creator": "Example Computes",
+        "url": "https://example.com/youtube/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.82,
+        "summary": "演示数据：肯定长上下文与多模态组合，但提醒价格与推理延迟需实测。",
+        "quote": "It feels like the context upgrade is real, but the price is not free.",
+        "engagement": {"views": 128000, "likes": 6400, "comments": 420},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "yt-qilian-v4-review",
+        "platform": "YouTube",
+        "title": "示例：Qilian-V4 开放权重实测",
+        "creator": "Example Open Models",
+        "url": "https://example.com/youtube/qilian-v4",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.76,
+        "summary": "演示数据：称赞开放权重与低价格，质疑复杂 Agent 基准的复现性。",
+        "quote": "Great price, but I want the exact harness before trusting the benchmark.",
+        "engagement": {"views": 87000, "likes": 4100, "comments": 310},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "bili-aether3",
+        "platform": "Bilibili",
+        "title": "示例：Aether 3 1M 上下文实测与价格拆解",
+        "creator": "示例实验室",
+        "url": "https://example.com/bilibili/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.79,
+        "summary": "演示数据：认为长文本召回明显提升，但高输入价不适合高频任务。",
+        "quote": "长上下文确实能打，但先把账单算清楚。",
+        "engagement": {"views": 96000, "likes": 5300, "comments": 680},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "bili-lumen2",
+        "platform": "Bilibili",
+        "title": "示例：Lumen-2 Pro 多模态体验",
+        "creator": "示例 AI 观察",
+        "url": "https://example.com/bilibili/lumen-2",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.68,
+        "summary": "演示数据：展示效果好，但质疑 2M 上下文是否真的可用。",
+        "quote": "演示很漂亮，实际任务还要看能不能稳定复现。",
+        "engagement": {"views": 61000, "likes": 2900, "comments": 390},
+        "model_ids": ["lumen-2-pro"]
+      },
+      {
+        "id": "reddit-aether3",
+        "platform": "Reddit",
+        "title": "示例：Aether 3 pricing discussion",
+        "creator": "u/example_dev",
+        "url": "https://example.com/reddit/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "negative",
+        "confidence": 0.73,
+        "summary": "演示数据：开发者担忧输入涨价、缓存定价与迁移成本。",
+        "quote": "A stronger model is not useful if the unit economics regress.",
+        "engagement": {"views": 42000, "likes": 1700, "comments": 520},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "reddit-qilian",
+        "platform": "Reddit",
+        "title": "示例：Qilian-V4 benchmark reproducibility",
+        "creator": "u/example_eval",
+        "url": "https://example.com/reddit/qilian-v4",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.8,
+        "summary": "演示数据：认可开放权重，要求公开工具调用轨迹和失败样本。",
+        "quote": "Show the traces and the failures, then we can trust the number.",
+        "engagement": {"views": 31000, "likes": 1200, "comments": 280},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "hn-aether3",
+        "platform": "Hacker News",
+        "title": "示例：Aether 3 and the cost of context",
+        "creator": "example_reader",
+        "url": "https://example.com/hn/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "negative",
+        "confidence": 0.7,
+        "summary": "演示数据：讨论集中在真实成本、上下文利用率与评测污染。",
+        "quote": "The marginal value of the next 500k tokens is the real question.",
+        "engagement": {"views": 27000, "likes": 900, "comments": 240},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "hn-qilian",
+        "platform": "Hacker News",
+        "title": "示例：Qilian-V4 open weights, 256K context",
+        "creator": "example_reader",
+        "url": "https://example.com/hn/qilian-v4",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.72,
+        "summary": "演示数据：开发者欢迎开放权重和低价，但担心部署与安全责任。",
+        "quote": "Open weights plus a sane price is a good combination, if the eval holds up.",
+        "engagement": {"views": 22000, "likes": 760, "comments": 180},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "x-aether3",
+        "platform": "X",
+        "title": "示例：Aether 3 first impressions",
+        "creator": "@example_ai",
+        "url": "https://example.com/x/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.66,
+        "summary": "演示数据：短期内热度高，观点同时包含“ benchmarks 很强”和“价格太贵”。",
+        "quote": "Benchmarks are strong; the invoice is stronger.",
+        "engagement": {"views": 51000, "likes": 2300, "comments": 150},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "x-qilian",
+        "platform": "X",
+        "title": "示例：Qilian-V4 open weights reactions",
+        "creator": "@example_oss",
+        "url": "https://example.com/x/qilian-v4",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.69,
+        "summary": "演示数据：开放权重支持者认为它缩短了与闭源模型的差距。",
+        "quote": "A 256K open-weight model at this price is a real option.",
+        "engagement": {"views": 33000, "likes": 1500, "comments": 120},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "zhihu-aether3",
+        "platform": "知乎",
+        "title": "示例：如何评价 Aether 3？",
+        "creator": "示例答主",
+        "url": "https://example.com/zhihu/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.71,
+        "summary": "演示数据：回答区分“能力提升”和“成本上升”，提醒基准需要独立复现。",
+        "quote": "先问业务价值，再问上下文长度。",
+        "engagement": {"views": 19000, "likes": 680, "comments": 95},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "zhihu-qilian",
+        "platform": "知乎",
+        "title": "示例：Qilian-V4 的技术路线分析",
+        "creator": "示例答主",
+        "url": "https://example.com/zhihu/qilian-v4",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.74,
+        "summary": "演示数据：认为开放权重与代码能力结合有生态价值。",
+        "quote": "开放权重真正的价值是可验证、可改造。",
+        "engagement": {"views": 14000, "likes": 540, "comments": 70},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "xhs-lumen",
+        "platform": "小红书",
+        "title": "示例：Lumen-2 Pro 多模态上手",
+        "creator": "示例体验官",
+        "url": "https://example.com/xiaohongshu/lumen-2",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.62,
+        "summary": "演示数据：视觉演示吸引用户，但对 2M 上下文没有明确体感。",
+        "quote": "画面很惊艳，但我更关心日常任务能不能省钱。",
+        "engagement": {"views": 40000, "likes": 3100, "comments": 210},
+        "model_ids": ["lumen-2-pro"]
+      },
+      {
+        "id": "xhs-qilian",
+        "platform": "小红书",
+        "title": "示例：Qilian-V4 本地部署体验",
+        "creator": "示例部署笔记",
+        "url": "https://example.com/xiaohongshu/qilian-v4",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "mixed",
+        "confidence": 0.6,
+        "summary": "演示数据：本地部署成本可控，但显存与吞吐门槛仍明显。",
+        "quote": "能跑起来是一回事，跑得稳是另一回事。",
+        "engagement": {"views": 27000, "likes": 1800, "comments": 160},
+        "model_ids": ["qilian-v4"]
+      },
+      {
+        "id": "douyin-aether3",
+        "platform": "抖音",
+        "title": "示例：Aether 3 一分钟速览",
+        "creator": "示例科技号",
+        "url": "https://example.com/douyin/aether-3",
+        "published_at": "2026-12-27",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "positive",
+        "confidence": 0.58,
+        "summary": "演示数据：短视频强调“1M 上下文”卖点，技术细节有限。",
+        "quote": "一句话：能记住更长的东西了。",
+        "engagement": {"views": 76000, "likes": 4400, "comments": 290},
+        "model_ids": ["aether-3"]
+      },
+      {
+        "id": "douyin-qilian",
+        "platform": "抖音",
+        "title": "示例：Qilian-V4 开源模型体验",
+        "creator": "示例 AI 频道",
+        "url": "https://example.com/douyin/qilian-v4",
+        "published_at": "2026-12-26",
+        "retrieved_at": "2026-12-28",
+        "sentiment": "neutral",
+        "confidence": 0.55,
+        "summary": "演示数据：介绍开放权重和价格，未给出独立实测结论。",
+        "quote": "先关注，等实际测评。",
+        "engagement": {"views": 34000, "likes": 1500, "comments": 120},
+        "model_ids": ["qilian-v4"]
+      }
+    ]
+  },
+  "methodology": {
+    "范围": "演示数据，仅用于验证流水线。",
+    "模型": "按官方发布、产品文档与独立评测交叉记录；未披露字段留空。",
+    "社区": "按平台记录标题、作者、日期、链接、互动量与可访问的公开摘要；情绪为编辑分类。",
+    "基准": "样例基准均来自演示用的独立评测来源，不代表真实排名。"
+  },
+  "warnings": [
+    "演示数据：本报告中的公司、模型、Agent、指标、价格、基准和社区条目均为虚构样例，仅用于验证格式与流程，不构成事实报道。"
+  ]
+}

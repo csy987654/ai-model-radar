@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 模型与 Agent 日报 · 2026-12-28</title>
+<meta name="description" content="示例：Aether 3 把上下文窗口翻倍到 1M，但输入涨价的代价需要单独看">
+<meta name="theme-color" content="#0f2a4a">
+<style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --ink: #0f172a;
+  --muted: #5b6b83;
+  --faint: #94a3b8;
+  --line: #e2e8f0;
+  --brand: #1d4ed8;
+  --navy: #0f2a4a;
+  --teal: #0d9488;
+  --pos: #15803d;
+  --neg: #b91c1c;
+  --mixed: #b45309;
+  --shadow: 0 20px 50px rgba(15, 23, 42, .07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background:
+    radial-gradient(1000px 500px at 80% -10%, rgba(37, 99, 235, .09), transparent 60%),
+    radial-gradient(800px 400px at 0% 15%, rgba(13, 148, 136, .06), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: .13em; color: var(--navy); }
+.brand-mark { color: var(--brand); font-size: 22px; line-height: 1; }
+.nav-links { display: flex; gap: 20px; font-size: 13px; color: var(--muted); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--brand); }
+.main { padding: 28px 0 60px; }
+.hero {
+  position: relative; overflow: hidden; color: white; border-radius: 26px;
+  background: linear-gradient(135deg, #0b1f3a 0%, #133a63 58%, #0b4a5e 100%);
+  padding: 40px 42px 32px; box-shadow: var(--shadow);
+}
+.hero-glow { position: absolute; width: 480px; height: 480px; border-radius: 50%; right: -140px; top: -240px; background: radial-gradient(circle, rgba(96, 165, 250, .5), transparent 65%); pointer-events: none; }
+.hero-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--brand); text-transform: uppercase; }
+.eyebrow.light { color: #93c5fd; }
+.eyebrow.small { font-size: 10px; }
+.demo-badge { border: 1px solid rgba(252, 165, 165, .55); background: rgba(127, 29, 29, .38); color: #fecaca; border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 700; }
+.hero h1 { margin: 18px 0 4px; font-size: clamp(34px, 5vw, 58px); line-height: 1.12; letter-spacing: -.02em; }
+.hero-date { margin: 0; font-size: 18px; color: #dbeafe; font-weight: 600; }
+.hero-lede { max-width: 760px; margin: 16px 0 8px; font-size: clamp(17px, 2.2vw, 23px); line-height: 1.45; color: #f1f5f9; font-weight: 650; }
+.hero-meta { margin: 0; color: #bfdbfe; font-size: 12px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+.button { display: inline-flex; align-items: center; border-radius: 999px; padding: 10px 17px; text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid rgba(255, 255, 255, .34); }
+.button.primary { background: white; color: #0f2a4a; border-color: white; }
+.button.ghost { color: white; background: rgba(255, 255, 255, .08); }
+.button:hover { transform: translateY(-1px); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 16px; overflow: hidden; background: rgba(255, 255, 255, .12); }
+.stat { background: rgba(4, 19, 38, .35); padding: 14px 16px 12px; display: flex; flex-direction: column; min-width: 0; }
+.stat-value { font-size: 28px; line-height: 1.1; font-weight: 850; color: white; }
+.stat-label { font-size: 12px; font-weight: 700; color: #dbeafe; margin-top: 4px; }
+.stat-note { font-size: 10px; color: #93c5fd; }
+.section { margin-top: 38px; scroll-margin-top: 78px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 18px; }
+.section-head h2 { display: inline; margin: 0 0 0 10px; font-size: 25px; letter-spacing: -.01em; }
+.section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+.section-note { color: var(--muted); font-size: 13px; max-width: 860px; }
+.subhead { font-size: 18px; margin: 28px 0 12px; color: var(--navy); }
+.highlights { display: grid; gap: 11px; }
+.highlight { display: grid; grid-template-columns: 44px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: 0 3px 14px rgba(15, 23, 42, .025); }
+.highlight-index { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 12px; font-weight: 850; color: var(--brand); background: #eff6ff; }
+.highlight h3 { font-size: 16px; margin: 2px 0 5px; line-height: 1.4; }
+.highlight p { margin: 3px 0; font-size: 13px; color: var(--muted); }
+.highlight .why { color: #334155; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 3px 14px rgba(15, 23, 42, .025); min-width: 0; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { background: #f1f5f9; color: #475569; border-radius: 999px; padding: 3px 9px; font-size: 10px; font-weight: 700; }
+.chip.open { background: #ecfdf5; color: #047857; }
+.badge { border-radius: 999px; padding: 3px 8px; font-size: 9px; font-weight: 850; letter-spacing: .08em; white-space: nowrap; }
+.badge.new { background: #dbeafe; color: #1d4ed8; }
+.card h3 { margin: 0 0 2px; font-size: 19px; line-height: 1.35; }
+.vendor { margin: 0 0 10px; color: var(--faint); font-size: 11px; }
+.summary { margin: 0 0 11px; color: var(--muted); font-size: 13px; }
+.benchmarks, .changes { list-style: none; padding: 0; margin: 10px 0; border-top: 1px dashed var(--line); }
+.benchmarks li, .changes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+.benchmarks strong { color: var(--ink); white-space: nowrap; }
+.bullets { padding-left: 18px; margin: 9px 0; color: var(--muted); font-size: 12px; }
+.bullets li { margin: 3px 0; }
+.refs { margin-top: 10px; }
+.ref { display: inline-block; font-size: 10px; color: var(--brand); text-decoration: none; background: #eff6ff; padding: 1px 5px; border-radius: 4px; }
+.ref:hover { background: #dbeafe; }
+.chart-card { margin: 16px 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 3px 14px rgba(15, 23, 42, .025); }
+.chart-card img { width: 100%; height: auto; display: block; border-radius: 12px; background: #fff; }
+.chart-card figcaption { padding: 11px 8px 4px; font-weight: 800; font-size: 13px; }
+.chart-card figcaption span { display: block; color: var(--faint); font-weight: 500; font-size: 10px; margin-top: 3px; line-height: 1.5; }
+.chart-insight { margin: 8px 8px 0; padding: 10px 12px; border-left: 3px solid #bfdbfe; background: var(--surface-soft); border-radius: 8px; font-size: 12px; color: var(--muted); }
+.chart-insight strong { color: var(--brand); margin-right: 6px; }
+.chart-card .caption { color: var(--faint); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 10px; letter-spacing: .04em; background: var(--surface-soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.mixed { color: var(--mixed); }
+.sentiment { border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800; }
+.sentiment.pos { background: #ecfdf5; color: #047857; }
+.sentiment.neg { background: #fef2f2; color: #b91c1c; }
+.sentiment.mixed { background: #fffbeb; color: #b45309; }
+.sentiment.neutral { background: #f1f5f9; color: #64748b; }
+.date { color: var(--faint); font-size: 10px; white-space: nowrap; }
+.platform-details { margin: 16px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.platform-details summary { cursor: pointer; padding: 13px 16px; display: flex; justify-content: space-between; gap: 14px; font-size: 14px; font-weight: 800; color: var(--navy); background: var(--surface-soft); }
+.platform-details summary small { color: var(--faint); font-weight: 600; font-size: 11px; }
+.community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; padding: 12px; }
+.community-card { border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: var(--surface); min-width: 0; }
+.community-card h4 { margin: 8px 0 3px; font-size: 13px; line-height: 1.45; }
+.community-card h4 a { text-decoration: none; }
+.community-card h4 a:hover { color: var(--brand); }
+.community-card p { margin: 5px 0; font-size: 11px; color: var(--muted); }
+.community-card .vendor { margin: 0; }
+.community-card blockquote { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #bfdbfe; background: #f8fafc; color: #475569; font-size: 11px; }
+.engagement { margin-top: 8px; font-size: 10px; color: var(--faint); }
+.callout { margin: 14px 0; border: 1px solid #fde68a; background: #fffbeb; border-radius: 14px; padding: 13px 16px; }
+.callout h3 { margin: 0 0 4px; font-size: 14px; color: #92400e; }
+.callout .bullets { color: #78350f; margin-bottom: 0; }
+.method { margin: 12px 0; border-left: 3px solid #bfdbfe; padding: 4px 14px; color: var(--muted); font-size: 12px; }
+.source-id { font-weight: 800; color: var(--brand); font-size: 10px; }
+.type-tag { display: inline-block; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 700; background: #f1f5f9; color: #475569; }
+.type-tag.official { background: #eff6ff; color: #1d4ed8; }
+.type-tag.independent { background: #ecfdf5; color: #047857; }
+.type-tag.community { background: #f5f3ff; color: #6d28d9; }
+.archive-list { display: grid; gap: 8px; }
+.archive-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; text-decoration: none; font-size: 13px; }
+.archive-row:hover { border-color: #bfdbfe; }
+.archive-row time { color: var(--faint); font-size: 12px; }
+.archive-row b { color: var(--brand); font-size: 12px; }
+.site-footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 36px; color: var(--muted); font-size: 12px; }
+.site-footer .wrap { display: flex; gap: 28px; justify-content: space-between; align-items: flex-start; }
+.site-footer p { margin: 4px 0 0; color: var(--faint); }
+.footer-links { display: flex; gap: 15px; flex-wrap: wrap; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { color: var(--brand); }
+.empty { color: var(--faint); font-size: 13px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; padding: 16px; }
+@media (max-width: 760px) {
+  .wrap { width: min(1120px, calc(100% - 22px)); }
+  .hero { padding: 28px 22px 22px; border-radius: 20px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .section-head { display: block; }
+  .section-head p { margin-top: 4px; }
+  .highlight { grid-template-columns: 34px 1fr; }
+  .highlight-index { width: 30px; height: 30px; border-radius: 9px; }
+  .site-footer .wrap { display: block; }
+  .archive-row { grid-template-columns: 92px 1fr; }
+  .archive-row b { grid-column: 2; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #08111f;
+    --surface: #101c2e;
+    --surface-soft: #0c1728;
+    --ink: #e5eef9;
+    --muted: #9fb0c7;
+    --faint: #70839b;
+    --line: #1e3148;
+    --brand: #93c5fd;
+    --navy: #e5eef9;
+    --shadow: 0 20px 50px rgba(0, 0, 0, .24);
+  }
+  .chip, .type-tag { background: #17263a; color: #cbd5e1; }
+  .chip.open { background: #052e23; color: #6ee7b7; }
+  .badge.new { background: #172c55; color: #93c5fd; }
+  .highlight-index { background: #172c55; color: #bfdbfe; }
+  .ref { background: #172c55; color: #93c5fd; }
+  .ref:hover { background: #1e3a6a; }
+  .callout { background: #1d1606; border-color: #713f12; }
+  .callout h3 { color: #fcd34d; }
+  .callout .bullets { color: #fde68a; }
+  .sentiment.pos { background: #052e1d; color: #86efac; }
+  .sentiment.neg { background: #3b0a0a; color: #fca5a5; }
+  .sentiment.mixed { background: #2d1b04; color: #fbbf24; }
+  .sentiment.neutral { background: #17263a; color: #cbd5e1; }
+  .community-card blockquote { background: #0c1728; border-left-color: #1d4ed8; color: #b6c5d8; }
+  .archive-row:hover { border-color: #2b4d77; }
+}
+</style>
+</head>
+<body><header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark">◉</span> AI MODEL RADAR</a><nav class="nav-links"><a href="../index.html">最新</a><a href="../index.html#archive">归档</a></nav></div></header><main class="wrap main"><section class="hero"><div class="hero-glow"></div><div class="hero-top"><span class="eyebrow light">DAILY INTELLIGENCE BRIEF</span><span class="demo-badge">演示数据 · 非真实日报</span></div><h1>AI 模型与 Agent 日报</h1><p class="hero-date">2026年12月28日</p><p class="hero-lede">示例：Aether 3 把上下文窗口翻倍到 1M，但输入涨价的代价需要单独看</p><p class="hero-meta">数据窗口 2026-12-26 → 2026-12-28 · 生成于 2026-12-28T17:40:57+08:00</p><div class="button-row"><a class="button primary" href="../reports/2026-12-28/AI模型与Agent日报-2026-12-28.docx" download>下载 Word 日报</a><a class="button ghost" href="../data/2026-12-28.json" target="_blank" rel="noopener">查看原始 JSON</a><a class="button ghost" href="../assets/charts/2026-12-28/" target="_blank" rel="noopener">图表文件</a></div><div class="stats"><div class="stat"><span class="stat-value">6</span><span class="stat-label">模型</span><span class="stat-note">本期收录</span></div><div class="stat"><span class="stat-value">4</span><span class="stat-label">Agent 动态</span><span class="stat-note">产品 / 框架</span></div><div class="stat"><span class="stat-value">16</span><span class="stat-label">社区样本</span><span class="stat-note">公开内容</span></div><div class="stat"><span class="stat-value">8</span><span class="stat-label">覆盖平台</span><span class="stat-note">有样本的平台</span></div></div></section><section class="section" id="brief"><div class="section-head"><div><span class="eyebrow">01</span><h2>今日要点</h2></div><p>先看结论，再看证据。</p></div><div class="highlights"><article class="highlight"><div class="highlight-index">01</div><div><div class="eyebrow small">模型</div><h3>示例：Aether 3 把上下文窗口翻倍到 1M，但输入涨价的代价需要单独看</h3><p>本条目是流程演示数据：上下文从 512K 提升到 1M，样例输入价格从 $0.90 调整到 $1.20 / 百万 tokens；SWE-bench Verified 样例分数从 74.6 升到 78.2。</p><p class="why"><strong>为什么重要：</strong>上下文和基准都变强并不代表单位任务成本下降，版本对比必须同时展示能力、价格和口径。</p><div class="refs"><a class="ref" href="#s-S1">[S1]</a> <a class="ref" href="#s-S2">[S2]</a> <a class="ref" href="#s-S3">[S3]</a></div></div></article><article class="highlight"><div class="highlight-index">02</div><div><div class="eyebrow small">模型</div><h3>示例：Qilian-V4 用开放权重覆盖 256K 上下文，价格仍保持在低位</h3><p>本条目是流程演示数据：样例输入价格 $0.28 / 百万 tokens，上下文 256K，并给出三项独立基准。</p><p class="why"><strong>为什么重要：</strong>开放权重与低价格会改变团队的自部署与成本评估方式，但需要区分标价与实际推理吞吐。</p><div class="refs"><a class="ref" href="#s-S4">[S4]</a> <a class="ref" href="#s-S5">[S5]</a></div></div></article><article class="highlight"><div class="highlight-index">03</div><div><div class="eyebrow small">Agent</div><h3>示例：Agent 产品开始把“浏览器 + 桌面操作 + 长期记忆”打包成同一套工作流</h3><p>演示矩阵中，Forge Agent 2 与 Aether Operator 分别在代码执行与桌面/浏览器能力上更强；这一表述仅用于验证图表排版。</p><p class="why"><strong>为什么重要：</strong>Agent 的差异越来越体现在可验证的执行环境与权限边界，而不是单次对话能力。</p><div class="refs"><a class="ref" href="#s-S7">[S7]</a> <a class="ref" href="#s-S8">[S8]</a></div></div></article><article class="highlight"><div class="highlight-index">04</div><div><div class="eyebrow small">社区</div><h3>示例：社区对长上下文和价格上涨的评价呈明显分化</h3><p>演示样本中，视频平台更愿意赞美能力提升，开发者社区更关注价格和基准口径；样本均为虚构，仅用于检查情绪分布图。</p><p class="why"><strong>为什么重要：</strong>同一发布在不同平台的评价可能相反，日报应展示样本量、平台差异和原文链接。</p><div class="refs"><a class="ref" href="#s-S2">[S2]</a></div></div></article></div></section><section class="section" id="models"><div class="section-head"><div><span class="eyebrow">02</span><h2>模型与版本</h2></div><p>发布节奏、规格与基准。</p></div><div class="cards"><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">海外</span><span class="chip">仅 API</span><span class="chip">上下文 1M</span><span class="chip">输入 $1.2 / 百万 tokens</span></div><span class="badge new">NEW</span></div><h3>Aether 3</h3><p class="vendor">Aether Labs · 2026-12-27</p><p class="summary">演示数据：上下文翻倍、推理与工具调用增强；价格同步上调。</p><ul class="changes"><li>上下文窗口：512K → 1M</li><li>输入价格：$0.90/M → $1.20/M</li></ul><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>78.2%</strong></li><li><span>Terminal-Bench 2.0</span><strong>51.3%</strong></li><li><span>GPQA Diamond</span><strong>82.1%</strong></li><li><span>LiveCodeBench</span><strong>71.4%</strong></li></ul><div class="refs"><a class="ref" href="#s-S1">[S1]</a> <a class="ref" href="#s-S2">[S2]</a></div></article><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">海外</span><span class="chip">仅 API</span><span class="chip">上下文 512K</span><span class="chip">输入 $0.9 / 百万 tokens</span></div></div><h3>Aether 2.5</h3><p class="vendor">Aether Labs · 2026-10-08</p><p class="summary">演示数据：上一代中杯版本，作为 Aether 3 的对照组。</p><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>74.6%</strong></li><li><span>Terminal-Bench 2.0</span><strong>44.2%</strong></li><li><span>GPQA Diamond</span><strong>79.8%</strong></li><li><span>LiveCodeBench</span><strong>68.0%</strong></li></ul><div class="refs"><a class="ref" href="#s-S3">[S3]</a> <a class="ref" href="#s-S2">[S2]</a></div></article><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">中国</span><span class="chip">开放权重</span><span class="chip">上下文 256K</span><span class="chip">输入 $0.28 / 百万 tokens</span><span class="chip open">开放权重</span></div><span class="badge new">NEW</span></div><h3>Qilian-V4</h3><p class="vendor">Qilian AI · 2026-12-26</p><p class="summary">演示数据：开放权重，256K 上下文，面向代码与 Agent 任务优化。</p><ul class="changes"><li>上下文窗口：128K → 256K</li><li>输入价格：$0.14/M → $0.28/M</li></ul><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>76.9%</strong></li><li><span>Terminal-Bench 2.0</span><strong>48.0%</strong></li><li><span>GPQA Diamond</span><strong>81.2%</strong></li><li><span>LiveCodeBench</span><strong>73.5%</strong></li></ul><div class="refs"><a class="ref" href="#s-S4">[S4]</a> <a class="ref" href="#s-S5">[S5]</a> <a class="ref" href="#s-S2">[S2]</a></div></article><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">中国</span><span class="chip">开放权重</span><span class="chip">上下文 128K</span><span class="chip">输入 $0.14 / 百万 tokens</span><span class="chip open">开放权重</span></div></div><h3>Qilian-V3.5</h3><p class="vendor">Qilian AI · 2026-09-18</p><p class="summary">演示数据：上一代开放权重版本，作为 Qilian-V4 的对照组。</p><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>72.1%</strong></li><li><span>Terminal-Bench 2.0</span><strong>40.5%</strong></li><li><span>GPQA Diamond</span><strong>78.4%</strong></li><li><span>LiveCodeBench</span><strong>69.2%</strong></li></ul><div class="refs"><a class="ref" href="#s-S6">[S6]</a> <a class="ref" href="#s-S2">[S2]</a></div></article><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">海外</span><span class="chip">闭源</span><span class="chip">上下文 2M</span><span class="chip">输入 $2.5 / 百万 tokens</span></div><span class="badge new">NEW</span></div><h3>Lumen-2 Pro</h3><p class="vendor">Lumen · 2026-12-20</p><p class="summary">演示数据：2M 上下文和多模态旗舰，价格显著更高。</p><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>79.4%</strong></li><li><span>Terminal-Bench 2.0</span><strong>53.0%</strong></li><li><span>GPQA Diamond</span><strong>84.2%</strong></li><li><span>LiveCodeBench</span><strong>70.1%</strong></li></ul><div class="refs"><a class="ref" href="#s-S11">[S11]</a> <a class="ref" href="#s-S2">[S2]</a></div></article><article class="card model-card"><div class="card-top"><div class="chips"><span class="chip">中国</span><span class="chip">仅 API</span><span class="chip">上下文 200K</span><span class="chip">输入 $0.35 / 百万 tokens</span></div><span class="badge new">NEW</span></div><h3>Aster-7</h3><p class="vendor">Aster AI · 2026-12-18</p><p class="summary">演示数据：中等上下文、低价 API，偏通用助手与工具调用。</p><ul class="benchmarks"><li><span>SWE-bench Verified</span><strong>75.3%</strong></li><li><span>Terminal-Bench 2.0</span><strong>46.1%</strong></li><li><span>GPQA Diamond</span><strong>80.5%</strong></li><li><span>LiveCodeBench</span><strong>72.3%</strong></li></ul><div class="refs"><a class="ref" href="#s-S2">[S2]</a></div></article></div><h3 class="subhead">基准与价格对照</h3><figure class="chart-card" id="chart-1"><a href="../assets/charts/2026-12-28/benchmark-01-GPQA-Diamond.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/benchmark-01-GPQA-Diamond.png" alt="GPQA Diamond" loading="lazy"></a><figcaption>GPQA Diamond<span>GPQA Diamond 各模型得分（百分比）。来源类型：独立评测。同一基准内才可直接比较；不同基准、不同工具设置的分值不可混用。</span></figcaption></figure><figure class="chart-card" id="chart-2"><a href="../assets/charts/2026-12-28/benchmark-02-LiveCodeBench.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/benchmark-02-LiveCodeBench.png" alt="LiveCodeBench" loading="lazy"></a><figcaption>LiveCodeBench<span>LiveCodeBench 各模型得分（百分比）。来源类型：独立评测。同一基准内才可直接比较；不同基准、不同工具设置的分值不可混用。</span></figcaption></figure><figure class="chart-card" id="chart-3"><a href="../assets/charts/2026-12-28/benchmark-03-SWE-bench-Verified.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/benchmark-03-SWE-bench-Verified.png" alt="SWE-bench Verified" loading="lazy"></a><figcaption>SWE-bench Verified<span>SWE-bench Verified 各模型得分（百分比）。来源类型：独立评测。同一基准内才可直接比较；不同基准、不同工具设置的分值不可混用。</span></figcaption></figure><figure class="chart-card" id="chart-4"><a href="../assets/charts/2026-12-28/price-vs-context.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/price-vs-context.png" alt="价格与上下文窗口" loading="lazy"></a><figcaption>价格与上下文窗口<span>各模型上下文窗口与输入价格对照。空心点表示开放权重；价格与上下文可能按套餐、缓存或阶梯计价变化，图中为公开标价快照。</span></figcaption></figure></section><section class="section" id="versions"><div class="section-head"><div><span class="eyebrow">03</span><h2>版本对比</h2></div><p>同一指标单独缩放；柱高不可跨指标比较。</p></div><figure class="chart-card" id="chart-version-1"><a href="../assets/charts/2026-12-28/version-aether-2-5-to-3.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/version-aether-2-5-to-3.png" alt="Aether 2.5 → Aether 3" loading="lazy"></a><div class="chart-insight"><strong>观察</strong> 演示说明：上下文与基准提升，同时输入价格上升；适合看能力/成本组合而非单看柱高。</div><figcaption>Aether 2.5 → Aether 3<span>Aether 版本对比：Aether 2.5 → Aether 3。每个指标单独缩放，不宜跨指标比较柱高。</span></figcaption></figure><figure class="chart-card" id="chart-version-2"><a href="../assets/charts/2026-12-28/version-qilian-v3-5-to-v4.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/version-qilian-v3-5-to-v4.png" alt="Qilian-V3.5 → Qilian-V4" loading="lazy"></a><div class="chart-insight"><strong>观察</strong> 演示说明：上下文翻倍、基准提升，但价格也翻倍；开放权重部署仍需计入推理吞吐成本。</div><figcaption>Qilian-V3.5 → Qilian-V4<span>Qilian 版本对比：Qilian-V3.5 → Qilian-V4。每个指标单独缩放，不宜跨指标比较柱高。</span></figcaption></figure></section><section class="section" id="agents"><div class="section-head"><div><span class="eyebrow">04</span><h2>Agent 动态</h2></div><p>产品发布、能力扩张与使用边界。</p></div><div class="cards"><article class="card agent-card"><div class="card-top"><span class="eyebrow small">编码 Agent</span><span class="badge new">NEW</span></div><h3>Forge Agent 2</h3><p class="vendor">Forge Labs · 2026-12-27</p><p class="summary">演示数据：强化代码仓库级执行、长任务状态保持和自测回路。</p><ul class="bullets"><li>演示：支持更长的仓库级任务，并保留执行日志</li><li>演示：引入结果自检与失败回滚</li></ul><div class="refs"><a class="ref" href="#s-S7">[S7]</a></div></article><article class="card agent-card"><div class="card-top"><span class="eyebrow small">电脑操作</span><span class="badge new">NEW</span></div><h3>Aether Operator</h3><p class="vendor">Aether Labs · 2026-12-26</p><p class="summary">演示数据：面向桌面与浏览器的操作型 Agent，强调权限确认与屏幕轨迹回放。</p><ul class="bullets"><li>演示：浏览器与桌面应用统一控制</li><li>演示：高风险操作需要显式确认</li></ul><div class="refs"><a class="ref" href="#s-S8">[S8]</a></div></article><article class="card agent-card"><div class="card-top"><span class="eyebrow small">Agent 平台</span><span class="badge new">NEW</span></div><h3>Qilian Studio</h3><p class="vendor">Qilian AI · 2026-12-24</p><p class="summary">演示数据：面向团队的 Agent 编排平台，支持多 Agent 与工具权限分组。</p><ul class="bullets"><li>演示：工作流级监控与回放</li><li>演示：模型与工具的统一配额管理</li></ul><div class="refs"><a class="ref" href="#s-S9">[S9]</a></div></article><article class="card agent-card"><div class="card-top"><span class="eyebrow small">助手</span></div><h3>Lumen Tasks</h3><p class="vendor">Lumen · 2026-12-20</p><p class="summary">演示数据：把文档、网页与邮件任务汇总到统一执行队列。</p><ul class="bullets"><li>演示：定时任务和审批流</li><li>演示：跨应用上下文记忆</li></ul><div class="refs"><a class="ref" href="#s-S10">[S10]</a></div></article></div><figure class="chart-card" id="chart-agent-1"><a href="../assets/charts/2026-12-28/agent-capabilities.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/agent-capabilities.png" alt="Agent 能力矩阵" loading="lazy"></a><figcaption>Agent 能力矩阵<span>Agent 产品当前公开能力矩阵。0=无或未披露，1=具备，2=强/原生；该矩阵是产品层比较，不是独立基准测试分数。</span></figcaption></figure></section><section class="section" id="community"><div class="section-head"><div><span class="eyebrow">05</span><h2>社区与平台评价</h2></div><p>视频、帖子与讨论的温度，不等于产品实力。</p></div><p class="section-note">情绪是编辑基于公开标题、正文、简介与可访问交流内容的分类，不是平台官方评分；混合表示同一条内容同时包含明确的正反评价。</p><div class="table-wrap"><table><thead><tr><th>平台</th><th>样本</th><th>正面</th><th>混合</th><th>中性</th><th>负面</th><th>净情绪</th></tr></thead><tbody><tr><td>YouTube</td><td>2</td><td class="pos">1</td><td class="mixed">1</td><td>0</td><td class="neg">0</td><td class="pos">+1</td></tr><tr><td>Bilibili</td><td>2</td><td class="pos">1</td><td class="mixed">1</td><td>0</td><td class="neg">0</td><td class="pos">+1</td></tr><tr><td>Reddit</td><td>2</td><td class="pos">0</td><td class="mixed">1</td><td>0</td><td class="neg">1</td><td class="neg">-1</td></tr><tr><td>Hacker News</td><td>2</td><td class="pos">1</td><td class="mixed">0</td><td>0</td><td class="neg">1</td><td class="">+0</td></tr><tr><td>X</td><td>2</td><td class="pos">1</td><td class="mixed">1</td><td>0</td><td class="neg">0</td><td class="pos">+1</td></tr><tr><td>知乎</td><td>2</td><td class="pos">1</td><td class="mixed">1</td><td>0</td><td class="neg">0</td><td class="pos">+1</td></tr><tr><td>小红书</td><td>2</td><td class="pos">1</td><td class="mixed">1</td><td>0</td><td class="neg">0</td><td class="pos">+1</td></tr><tr><td>抖音</td><td>2</td><td class="pos">1</td><td class="mixed">0</td><td>1</td><td class="neg">0</td><td class="pos">+1</td></tr></tbody></table></div><figure class="chart-card" id="chart-sentiment"><a href="../assets/charts/2026-12-28/community-sentiment.png" target="_blank" rel="noopener"><img src="../assets/charts/2026-12-28/community-sentiment.png" alt="社区情绪分布" loading="lazy"></a><figcaption>社区情绪分布<span>各平台样本的情绪分布。净情绪 = 正面条数 − 负面条数，仅用于描述本期样本，不构成总体比例估计；平台样本量差异较大。</span></figcaption></figure><details class="platform-details" open><summary><span>YouTube</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/youtube/aether-3" target="_blank" rel="noopener">示例：Aether 3 长上下文档真实体验</a></h4><p class="vendor">Example Computes</p><p>演示数据：肯定长上下文与多模态组合，但提醒价格与推理延迟需实测。</p><blockquote>It feels like the context upgrade is real, but the price is not free.</blockquote><div class="engagement">播放 128K · 赞 6K · 评论 420</div></article><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/youtube/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 开放权重实测</a></h4><p class="vendor">Example Open Models</p><p>演示数据：称赞开放权重与低价格，质疑复杂 Agent 基准的复现性。</p><blockquote>Great price, but I want the exact harness before trusting the benchmark.</blockquote><div class="engagement">播放 87K · 赞 4K · 评论 310</div></article></div></details><details class="platform-details" open><summary><span>Bilibili</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/bilibili/aether-3" target="_blank" rel="noopener">示例：Aether 3 1M 上下文实测与价格拆解</a></h4><p class="vendor">示例实验室</p><p>演示数据：认为长文本召回明显提升，但高输入价不适合高频任务。</p><blockquote>长上下文确实能打，但先把账单算清楚。</blockquote><div class="engagement">播放 96K · 赞 5K · 评论 680</div></article><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/bilibili/lumen-2" target="_blank" rel="noopener">示例：Lumen-2 Pro 多模态体验</a></h4><p class="vendor">示例 AI 观察</p><p>演示数据：展示效果好，但质疑 2M 上下文是否真的可用。</p><blockquote>演示很漂亮，实际任务还要看能不能稳定复现。</blockquote><div class="engagement">播放 61K · 赞 3K · 评论 390</div></article></div></details><details class="platform-details" open><summary><span>Reddit</span><small>n=2 · 净 -1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment neg">负面</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/reddit/aether-3" target="_blank" rel="noopener">示例：Aether 3 pricing discussion</a></h4><p class="vendor">u/example_dev</p><p>演示数据：开发者担忧输入涨价、缓存定价与迁移成本。</p><blockquote>A stronger model is not useful if the unit economics regress.</blockquote><div class="engagement">播放 42K · 赞 2K · 评论 520</div></article><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/reddit/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 benchmark reproducibility</a></h4><p class="vendor">u/example_eval</p><p>演示数据：认可开放权重，要求公开工具调用轨迹和失败样本。</p><blockquote>Show the traces and the failures, then we can trust the number.</blockquote><div class="engagement">播放 31K · 赞 1K · 评论 280</div></article></div></details><details class="platform-details" open><summary><span>Hacker News</span><small>n=2 · 净 +0</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment neg">负面</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/hn/aether-3" target="_blank" rel="noopener">示例：Aether 3 and the cost of context</a></h4><p class="vendor">example_reader</p><p>演示数据：讨论集中在真实成本、上下文利用率与评测污染。</p><blockquote>The marginal value of the next 500k tokens is the real question.</blockquote><div class="engagement">播放 27K · 赞 900 · 评论 240</div></article><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/hn/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 open weights, 256K context</a></h4><p class="vendor">example_reader</p><p>演示数据：开发者欢迎开放权重和低价，但担心部署与安全责任。</p><blockquote>Open weights plus a sane price is a good combination, if the eval holds up.</blockquote><div class="engagement">播放 22K · 赞 760 · 评论 180</div></article></div></details><details class="platform-details" open><summary><span>X</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/x/aether-3" target="_blank" rel="noopener">示例：Aether 3 first impressions</a></h4><p class="vendor">@example_ai</p><p>演示数据：短期内热度高，观点同时包含“ benchmarks 很强”和“价格太贵”。</p><blockquote>Benchmarks are strong; the invoice is stronger.</blockquote><div class="engagement">播放 51K · 赞 2K · 评论 150</div></article><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/x/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 open weights reactions</a></h4><p class="vendor">@example_oss</p><p>演示数据：开放权重支持者认为它缩短了与闭源模型的差距。</p><blockquote>A 256K open-weight model at this price is a real option.</blockquote><div class="engagement">播放 33K · 赞 2K · 评论 120</div></article></div></details><details class="platform-details" open><summary><span>知乎</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/zhihu/aether-3" target="_blank" rel="noopener">示例：如何评价 Aether 3？</a></h4><p class="vendor">示例答主</p><p>演示数据：回答区分“能力提升”和“成本上升”，提醒基准需要独立复现。</p><blockquote>先问业务价值，再问上下文长度。</blockquote><div class="engagement">播放 19K · 赞 680 · 评论 95</div></article><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/zhihu/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 的技术路线分析</a></h4><p class="vendor">示例答主</p><p>演示数据：认为开放权重与代码能力结合有生态价值。</p><blockquote>开放权重真正的价值是可验证、可改造。</blockquote><div class="engagement">播放 14K · 赞 540 · 评论 70</div></article></div></details><details class="platform-details" open><summary><span>小红书</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/xiaohongshu/lumen-2" target="_blank" rel="noopener">示例：Lumen-2 Pro 多模态上手</a></h4><p class="vendor">示例体验官</p><p>演示数据：视觉演示吸引用户，但对 2M 上下文没有明确体感。</p><blockquote>画面很惊艳，但我更关心日常任务能不能省钱。</blockquote><div class="engagement">播放 40K · 赞 3K · 评论 210</div></article><article class="community-card"><div class="card-top"><span class="sentiment mixed">混合</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/xiaohongshu/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 本地部署体验</a></h4><p class="vendor">示例部署笔记</p><p>演示数据：本地部署成本可控，但显存与吞吐门槛仍明显。</p><blockquote>能跑起来是一回事，跑得稳是另一回事。</blockquote><div class="engagement">播放 27K · 赞 2K · 评论 160</div></article></div></details><details class="platform-details" open><summary><span>抖音</span><small>n=2 · 净 +1</small></summary><div class="community-grid"><article class="community-card"><div class="card-top"><span class="sentiment pos">正面</span><span class="date">2026-12-27</span></div><h4><a href="https://example.com/douyin/aether-3" target="_blank" rel="noopener">示例：Aether 3 一分钟速览</a></h4><p class="vendor">示例科技号</p><p>演示数据：短视频强调“1M 上下文”卖点，技术细节有限。</p><blockquote>一句话：能记住更长的东西了。</blockquote><div class="engagement">播放 76K · 赞 4K · 评论 290</div></article><article class="community-card"><div class="card-top"><span class="sentiment neutral">中性</span><span class="date">2026-12-26</span></div><h4><a href="https://example.com/douyin/qilian-v4" target="_blank" rel="noopener">示例：Qilian-V4 开源模型体验</a></h4><p class="vendor">示例 AI 频道</p><p>演示数据：介绍开放权重和价格，未给出独立实测结论。</p><blockquote>先关注，等实际测评。</blockquote><div class="engagement">播放 34K · 赞 2K · 评论 120</div></article></div></details></section><section class="section" id="sources"><div class="section-head"><div><span class="eyebrow">06</span><h2>来源与口径</h2></div><p>所有事实都应可追溯。</p></div><div class="method"><p><strong>范围：</strong>演示数据，仅用于验证流水线。</p><p><strong>模型：</strong>按官方发布、产品文档与独立评测交叉记录；未披露字段留空。</p><p><strong>社区：</strong>按平台记录标题、作者、日期、链接、互动量与可访问的公开摘要；情绪为编辑分类。</p><p><strong>基准：</strong>样例基准均来自演示用的独立评测来源，不代表真实排名。</p></div><div class="callout"><h3>数据局限</h3><ul class="bullets"><li>演示数据：本报告中的公司、模型、Agent、指标、价格、基准和社区条目均为虚构样例，仅用于验证格式与流程，不构成事实报道。</li><li>以下平台本期样本量小于 3，解读需谨慎：YouTube（2 条）、Bilibili（2 条）、Reddit（2 条）、Hacker News（2 条）、X（2 条）、知乎（2 条）、小红书（2 条）、抖音（2 条）</li></ul></div><div class="table-wrap"><table class="source-table"><thead><tr><th>编号</th><th>来源</th><th>类型</th><th>日期</th><th>语言</th></tr></thead><tbody><tr id="s-S1"><td><span class="source-id">S1</span></td><td><a href="https://example.com/aether/release-3" target="_blank" rel="noopener">Aether 3 release notes</a><br><small>Aether Labs</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-27</td><td>en</td></tr><tr id="s-S2"><td><span class="source-id">S2</span></td><td><a href="https://example.com/benchmarks/2026-12-27" target="_blank" rel="noopener">Independent model evaluation snapshot</a><br><small>Example Benchmarks</small></td><td><span class="type-tag independent">独立评测</span></td><td>2026-12-27</td><td>en</td></tr><tr id="s-S3"><td><span class="source-id">S3</span></td><td><a href="https://example.com/aether/model-2-5" target="_blank" rel="noopener">Aether 2.5 model card</a><br><small>Aether Labs</small></td><td><span class="type-tag official">官方</span></td><td>2026-10-08</td><td>en</td></tr><tr id="s-S4"><td><span class="source-id">S4</span></td><td><a href="https://example.com/qilian/v4" target="_blank" rel="noopener">Qilian-V4 open weights announcement</a><br><small>Qilian AI</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-26</td><td>zh</td></tr><tr id="s-S5"><td><span class="source-id">S5</span></td><td><a href="https://example.com/qilian/v4-report" target="_blank" rel="noopener">Qilian-V4 technical report</a><br><small>Qilian AI</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-26</td><td>zh</td></tr><tr id="s-S6"><td><span class="source-id">S6</span></td><td><a href="https://example.com/qilian/v3-5-report" target="_blank" rel="noopener">Qilian-V3.5 technical report</a><br><small>Qilian AI</small></td><td><span class="type-tag official">官方</span></td><td>2026-09-18</td><td>zh</td></tr><tr id="s-S7"><td><span class="source-id">S7</span></td><td><a href="https://example.com/forge/agent-2" target="_blank" rel="noopener">Forge Agent 2 launch</a><br><small>Forge Labs</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-27</td><td>en</td></tr><tr id="s-S8"><td><span class="source-id">S8</span></td><td><a href="https://example.com/aether/operator" target="_blank" rel="noopener">Aether Operator product page</a><br><small>Aether Labs</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-26</td><td>en</td></tr><tr id="s-S9"><td><span class="source-id">S9</span></td><td><a href="https://example.com/qilian/studio" target="_blank" rel="noopener">Qilian Studio release</a><br><small>Qilian AI</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-24</td><td>zh</td></tr><tr id="s-S10"><td><span class="source-id">S10</span></td><td><a href="https://example.com/lumen/tasks" target="_blank" rel="noopener">Lumen Tasks changelog</a><br><small>Lumen</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-20</td><td>en</td></tr><tr id="s-S11"><td><span class="source-id">S11</span></td><td><a href="https://example.com/lumen/pro-2" target="_blank" rel="noopener">Lumen-2 Pro model card</a><br><small>Lumen</small></td><td><span class="type-tag official">官方</span></td><td>2026-12-20</td><td>en</td></tr></tbody></table></div></section><section class="section" id="archive"><div class="section-head"><div><span class="eyebrow">ARCHIVE</span><h2>往期归档</h2></div><p>按日期回看。</p></div><div class="archive-list"><a class="archive-row" href="../2026-12-28/index.html"><time>2026-12-28</time><span>示例：Aether 3 把上下文窗口翻倍到 1M，但输入涨价的代价需要单独看</span><b>打开 →</b></a></div></section></main><footer class="site-footer"><div class="wrap"><div><strong>AI Model Radar</strong><p>自动汇总模型、Agent、基准与社区评价。数据每天更新，内容仅供研究参考。</p></div><div class="footer-links"><a href="../index.html#archive">归档</a><a href="../index.html">最新</a></div></div></footer></body>
+</html>
