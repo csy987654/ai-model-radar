@@ -51,6 +51,7 @@ Use menu/site search when a deep link has moved.
 ### Independent benchmarks and leaderboards
 
 - Artificial Analysis: <https://artificialanalysis.ai/>
+- LLM Stats (third-party capability indexes, benchmark and price comparisons): <https://llm-stats.com/>
 - LMArena: <https://lmarena.ai/leaderboard>
 - SWE-bench: <https://www.swebench.com/>
 - Terminal-Bench: <https://www.tbench.ai/>

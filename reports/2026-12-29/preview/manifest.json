@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "backend": "native",
+  "rasterEngine": "libreoffice",
+  "source": "saved",
+  "inputPath": "D:\\harness\\ai-model-radar\\reports\\2026-12-29\\最新模型能力对比-2026-12-29.docx",
+  "sourceSha256": "d84c009f7a3ab5f642fbc00db68f3e4d03f2f80f0ab2e85369d3fd38a69fb401",
+  "dpi": 144,
+  "pageCount": 2,
+  "images": [
+    {
+      "index": 1,
+      "page": 1,
+      "path": "D:\\harness\\ai-model-radar\\reports\\2026-12-29\\preview\\page-0001.png",
+      "width": 1684,
+      "height": 1191,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 240252
+    },
+    {
+      "index": 2,
+      "page": 2,
+      "path": "D:\\harness\\ai-model-radar\\reports\\2026-12-29\\preview\\page-0002.png",
+      "width": 1684,
+      "height": 1191,
+      "rectangle": {
+        "x": 0,
+        "y": 0,
+        "width": 1122.5333333333333,
+        "height": 793.7333333333333
+      },
+      "byteLength": 196672
+    }
+  ],
+  "missingFonts": [
+    "Courier"
+  ]
+}

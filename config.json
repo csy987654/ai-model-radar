@@ -1,6 +1,8 @@
 {
   "timezone": "Asia/Shanghai",
   "date_window_days": 2,
+  "report_style": "dashboard",
+  "focus_vendors": ["DeepSeek", "Anthropic", "OpenAI", "Moonshot AI", "Google"],
   "platforms": [
     "YouTube",
     "Bilibili",
@@ -20,7 +22,7 @@
   "desktop": {
     "enabled": true,
     "dir": "",
-    "latest_alias": "AI模型与Agent日报-最新.docx"
+    "latest_alias": "最新模型能力对比-最新.docx"
   },
   "github": {
     "owner": "",
@@ -31,7 +33,7 @@
     "pages": true,
     "token_env": "GITHUB_TOKEN",
     "remote_name": "origin",
-    "description": "Daily AI model and agent radar: releases, benchmarks, pricing and community sentiment."
+    "description": "Latest AI model capability and price comparisons for DeepSeek, Claude, OpenAI, Kimi and Gemini."
   },
   "charts": {
     "max_benchmark_charts": 3,

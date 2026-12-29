@@ -249,6 +249,61 @@ def validate_data(
                     "否则不同来源的口径可能不可比"
                 )
 
+    # --------------------------------------------------------------- dashboard
+    dashboard = data.get("dashboard")
+    if dashboard is None and str(config.get("report_style") or "") == "dashboard":
+        errors.append("report_style=dashboard 需要 data.dashboard")
+    if dashboard is not None:
+        if not isinstance(dashboard, dict):
+            errors.append("data.dashboard 必须是对象")
+        else:
+            order = dashboard.get("model_order")
+            if order is not None:
+                if not isinstance(order, list):
+                    errors.append("dashboard.model_order 必须是数组")
+                else:
+                    if set(map(str, order)) != model_ids:
+                        warnings.append("dashboard.model_order 未完整覆盖 data.models 的 id")
+                    if len(order) != len(set(map(str, order))):
+                        errors.append("dashboard.model_order 存在重复 id")
+            metric_list = dashboard.get("metrics")
+            if not isinstance(metric_list, list) or not metric_list:
+                errors.append("dashboard.metrics 必须是非空数组")
+                metric_list = []
+            seen_metric_ids: set[str] = set()
+            for index, metric in enumerate(metric_list, 1):
+                label = f"dashboard.metrics[{index}]"
+                if not isinstance(metric, dict):
+                    errors.append(f"{label}: 必须是对象")
+                    continue
+                for field in ("id", "label", "group", "unit", "source_id"):
+                    if not metric.get(field):
+                        errors.append(f"{label}: {field} 必填")
+                metric_id = str(metric.get("id") or "")
+                if metric_id:
+                    if metric_id in seen_metric_ids:
+                        errors.append(f"{label}: id {metric_id!r} 重复")
+                    seen_metric_ids.add(metric_id)
+                if metric.get("source_id") and str(metric.get("source_id")) not in source_ids:
+                    errors.append(f"{label}: 引用了不存在的 source_id {metric.get('source_id')!r}")
+                values = metric.get("values")
+                if not isinstance(values, dict):
+                    errors.append(f"{label}: values 必须是对象")
+                    continue
+                for model_id, value in values.items():
+                    if str(model_id) not in model_ids:
+                        errors.append(f"{label}: values 包含未知模型 id {model_id!r}")
+                    if not _number_ok(value, allow_none=False):
+                        errors.append(f"{label}: {model_id!r} 的分值必须是数字")
+                missing_models = sorted(model_ids - set(map(str, values)))
+                if missing_models:
+                    errors.append(f"{label}: 缺少模型分值 {', '.join(missing_models)}")
+            if len(metric_list) < 2:
+                warnings.append("dashboard.metrics 少于两项，比较图的信息量会很低")
+            takeaways = dashboard.get("takeaways")
+            if takeaways is not None and not isinstance(takeaways, list):
+                errors.append("dashboard.takeaways 必须是字符串数组")
+
     # ------------------------------------------------------- version comparisons
     comparisons = data.get("version_comparisons") or []
     if not isinstance(comparisons, list):
@@ -426,24 +481,25 @@ def validate_data(
         if not item.get("quote"):
             warnings.append(f"{label}: 缺少 quote；评价摘要仍会保留，但可追溯性较弱")
 
-    missing_platforms = [
-        platform
-        for platform in platform_order(config)
-        if per_platform.get(platform.casefold(), 0) == 0
-    ]
-    low_sample_platforms = [
-        f"{platform}（{per_platform[platform.casefold()]} 条）"
-        for platform in platform_order(config)
-        if 0 < per_platform.get(platform.casefold(), 0) < 3
-    ]
-    if missing_platforms:
-        warnings.append(
-            "配置的平台本期没有任何条目（coverage gap）：" + "、".join(missing_platforms)
-        )
-    if low_sample_platforms:
-        warnings.append(
-            "以下平台本期样本量小于 3，解读需谨慎：" + "、".join(low_sample_platforms)
-        )
+    if str(data.get("scope") or "") != "models":
+        missing_platforms = [
+            platform
+            for platform in platform_order(config)
+            if per_platform.get(platform.casefold(), 0) == 0
+        ]
+        low_sample_platforms = [
+            f"{platform}（{per_platform[platform.casefold()]} 条）"
+            for platform in platform_order(config)
+            if 0 < per_platform.get(platform.casefold(), 0) < 3
+        ]
+        if missing_platforms:
+            warnings.append(
+                "配置的平台本期没有任何条目（coverage gap）：" + "、".join(missing_platforms)
+            )
+        if low_sample_platforms:
+            warnings.append(
+                "以下平台本期样本量小于 3，解读需谨慎：" + "、".join(low_sample_platforms)
+            )
 
     # ----------------------------------------------------------------- highlights
     highlights = data.get("highlights")

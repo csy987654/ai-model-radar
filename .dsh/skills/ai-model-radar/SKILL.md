@@ -1,152 +1,104 @@
 ---
 name: ai-model-radar
-description: 生成 AI 模型与 Agent 日报：收集国内外大模型/Agent 最新进展，做版本与横向数据对比图，汇总 YouTube、Bilibili、Reddit、Hacker News、X、知乎、小红书、抖音的评价，导出 Word 到桌面并发布 GitHub。用于“每日 AI 日报 / 模型对比 / Agent 动态 / 社区口碑”任务。
-whenToUse: 用户要求每日或定期的 AI 模型、Agent、基准、价格、上下文或社区评价汇总，并要求 Word、图表或 GitHub 发布时使用。
+description: 生成最新 AI 模型能力对比：聚焦 DeepSeek、Claude、OpenAI、Kimi、Gemini 的最新版本，汇总不同能力/测试分数与 API 价格，输出少文字、强可视化的 2 页横版 Word、图表与 GitHub Pages；也支持可选的 Agent/社区日报。
+whenToUse: 用户要求比较最新模型、看不同测试下的能力、补价格、做 AI 模型雷达/日报，或要求生成最新版本对比图时使用。
 ---
 
 # AI Model Radar
 
-这个 skill 把“研究 → 结构化数据 → 图表 / Word / 网站 → GitHub 发布”串成一条可重复的日报流程。研究由你使用网页搜索、网页读取和已授权的浏览器完成；渲染和发布由脚本确定性完成，避免手写图表或 HTML。
+默认产出是一份 **2 页横版“最新模型能力对比”**：5 家厂商各取最新公开版本，2–4 项能力指数 + 2 项公开测试，加价格；不写长文，不用旧版本。
 
-## 输入与路径
+旧的 10 页长报告（含 Agent、社区口碑、版本历史）只在用户明确要求，或 `config.json` 的 `report_style` 为 `full` 时生成。默认 `report_style` 是 `dashboard`。
 
-- **项目根**：包含 `config.json` 与 `.dsh/skills/ai-model-radar` 的目录。典型情况下就是本仓库根目录。
-- **本 skill 目录**：`skill` 工具返回的 base directory。脚本在 `<base>/scripts/radar.py`。
-- **Python**：先调用 `load_workspace_dependencies`，使用返回的 Python 解释器。它自带 `python-docx` 和 `Pillow`。不要把依赖安装到系统 Python。
-- **关键文件**：
-  - `config.json`：时区、平台、桌面、仓库、分支、GitHub owner/repo。
-  - `data/<YYYY-MM-DD>.json`：当日唯一事实源。
-  - `examples/sample_data.json`：数据结构的完整样例，所有字段都以它为准。
-  - `reports/<date>/AI模型与Agent日报-<date>.docx`：Word 报告。
-  - `docs/`：GitHub Pages 静态站点。
+## 路径与执行
 
-运行前先定位项目根。脚本会自动查找；找不到时用 `--config <repo>/config.json`，不要猜路径。
+- 项目根：包含 `config.json` 与本 skill 的目录。
+- 脚本：`<skill-base>/scripts/radar.py`。
+- Python：先调用 `load_workspace_dependencies`，用返回的解释器（自带 `python-docx`、`Pillow`）。
+- 默认数据文件：`data/<YYYY-MM-DD>.json`。完整示例是 `data/2026-12-29.json`。
+- 相关字段：见 `references/data-schema.md`。
+- 命令在仓库根目录执行；找不到仓库时加 `--config <repo>/config.json`。
 
-```powershell
-# 以下 $SKILL 是 skill base directory，$REPO 是项目根
-& $PY "$SKILL/scripts/radar.py" locate
-& $PY "$SKILL/scripts/radar.py" validate --config "$REPO/config.json" --date 2026-12-28
-```
+## 默认 dashboard 流程
 
-## 每日流程
+### 1. 选最新版本
 
-### 1. 确定日期和范围
+- 读取 `config.json` 的 `focus_vendors`，默认是 DeepSeek、Anthropic、OpenAI、Moonshot AI、Google。
+- **每个厂商只取一个最新公开版本**，不要展示上一代。名称必须精确，例如 `DeepSeek V4.1 Flash`、`Claude Opus 5.6`、`GPT-6.3 Astra`、`Kimi K3.2 Flash`、`Gemini Helium`。
+- 判断“最新”以检索日为准：先用厂商官方公告/模型卡，再用 LLM Stats 等第三方页面核对。新旧冲突时以官方发布日期为准。
+- 如果厂商同时有“旗舰”和“最新 Flash/快档”，默认按 **最新发布版本** 取；在标题或说明里写清楚，不要静默换成旧旗舰。用户要求“最强旗舰”时再换用旗舰版本。
+- 不要编造版本、日期或分数。
 
-- 使用 Asia/Shanghai 时区的自然日。默认日期为今天；用户指定日期时服从用户。
-- 主窗口是最近 24–48 小时。平台样本不足时，可补充最近 7 天内的高相关公开内容，并在数据中保留真实发布日期。
-- 不要依赖模型记忆中的旧价格、旧基准或旧版本号。所有“最新”信息都必须在本轮检索。
-- 不要重复收集已经存在于 `data/<date>.json` 且仍准确的旧闻；同一天重跑时更新该文件。
+### 2. 收能力、测试、价格
 
-### 2. 收集模型和 Agent 事实
+每个模型至少记录：
 
-阅读 `references/sources.md`，按“官方来源优先、独立评测交叉验证、社区只作观点”的层级检索。
+- 发布日、上下文窗口；
+- 输入 / 输出价格，USD / 百万 tokens，标准 API 标价；
+- 4 个能力指数：综合、推理、编码、Agent；
+- 2 个公开测试：默认 `Terminal-Bench 4.1`、`Terminal-Bench-Science 0.1`。
 
-必须收集：
+默认指数用 LLM Stats 的第三方聚合“Reasoning / Coding / Agents”和综合分；测试用两者都公开且可比的分数。如果某个模型没有某项数据，不补零、不猜测；换指标或标明缺失。不同 harness、自报和独立评测要在说明里区分。
 
-- 新发布或新版本的模型：名称、厂商、地区、发布日期、访问方式、上下文、输入/输出价格、关键变化、可用来源。
-- Agent 产品 / 框架 / 平台：产品名、厂商、类别、更新日期、能力变化、官方说明、来源。
-- 可比的基准数据：只记录原始来源明确给出的分数，并填写 `unit`、`source_id`、`source_type`、`setting`。
-- 有意义的版本对比：同一模型家族的上一版本与当前版本，至少 2 个指标；价格等反向指标要设置 `higher_is_better: false`。
+价格同时写入模型 `specs`；`dashboard.metrics` 负责图上的六个数值。价格采用公开标准价，不混入闲时、缓存、批处理或促销价；DeepSeek 的空闲时段半价只放在脚注/说明里。
 
-缺失的字段写 `null` 或省略，不要推算。不要把“没有找到”写成“没有”。官方自报和独立评测必须在 `source_type` 或 `setting` 中区分。
+### 3. 写数据文件
 
-### 3. 收集平台评价
+复制 `data/2026-12-29.json` 的结构，写到 `data/<date>.json`。默认只包含：
 
-按 `config.json` 中的平台清单执行，默认包括 YouTube、Bilibili、Reddit、Hacker News、X、知乎、小红书、抖音。
+- `scope: "models"`
+- `dashboard`：`title`、`subtitle`、`model_order`、`price_basis`、`metrics`、`takeaways`
+- `models`：5 个最新模型，含 `specs` 与来源
+- `sources`：官方来源 + 第三方聚合
+- `highlights`：3 条左右短结论
+- `agent_updates: []`、`community.items: []`、`version_comparisons: []`
+- `warnings`、`methodology`
 
-- 每个平台优先收集 3–8 条最近、与本期模型/Agent 直接相关的公开内容；样本少也要记录真实数量。
-- 每条至少记录：平台、标题、作者、日期、URL、情绪、置信度、摘要、可选短引文、互动量。`quote` 只放短句（建议 25 个英文词或 80 个中文字以内），不要复制长段或完整 transcript。
-- 情绪只能使用 `positive` / `mixed` / `neutral` / `negative`。判断标准见 `references/editorial.md`。
-- 不要用登录绕过、验证码规避或抓取受限内容。登录墙、地区限制或无法访问时，记录公开可读的部分，并在 `warnings` 说明覆盖不足。
-- 不把平台热度当作质量排名；不要把小样本（例如每平台 2 条）外推为“全网评价”。
+`dashboard.metrics` 每项包含 `id`、`label`、`group`、`unit`、`source_id`、`values`；`values` 以模型 id 为键。不要在图上混用不同基准的原始数值；能力指数和公开测试分组展示。
 
-### 4. 写入数据文件
-
-复制 `examples/sample_data.json` 的结构，写到 `data/<date>.json`。它必须包含：
-
-- `date`、`window`、`highlights`、`sources`
-- `models`（可空）、`version_comparisons`（可空）、`agent_updates`（可空）
-- `community.items`
-- 可选的 `agent_matrix`、`methodology`、`warnings`、`demo`
-
-所有引用都要指向 `sources[].id`。不要编造 source id。模型用 `release_date`，Agent 用 `released_at`，来源用 `published_at`。平台名要与 `config.json` 完全一致。字段含义见 `references/data-schema.md`。
-
-### 5. 校验
+### 4. 校验与生成
 
 ```powershell
-& $PY "$SKILL/scripts/radar.py" validate --config "$REPO/config.json" --date $DATE
+& $PY "$SKILL/scripts/radar.py" validate --date $DATE
+& $PY "$SKILL/scripts/radar.py" run --date $DATE
 ```
 
-有错误必须修复后再生成。警告可以保留，但要判断是否需要改数据或补检索；特别是平台覆盖不足、同一模型重复基准、来源日期晚于报告日期。
+默认会生成：
 
-### 6. 生成图表、Word、桌面副本和网站
+- `charts/<date>/dashboard-heatmap.png`：能力与测试矩阵；
+- `charts/<date>/dashboard-radar.png`：能力画像；
+- `charts/<date>/dashboard-price.png`：输入/输出价格；
+- `reports/<date>/最新模型能力对比-<date>.docx`：2 页横版 Word；
+- 桌面 `最新模型能力对比-<date>.docx` 与 `最新模型能力对比-最新.docx`；
+- `docs/` 的首页和日期页。
+
+不要手动写 HTML/CSS 或改 `docs/`；改数据后重新生成。`verify` 检查报告、图表、首页、日期页和 Word。
+
+### 5. 发布（需要时）
 
 ```powershell
-& $PY "$SKILL/scripts/radar.py" run --config "$REPO/config.json" --date $DATE
+& $PY "$SKILL/scripts/radar.py" run --date $DATE --publish
 ```
 
-该命令会：
-
-1. 生成基准对比图、价格/上下文气泡图、版本对比图、情绪分布图、Agent 能力矩阵（有数据时）；
-2. 生成 Word：`reports/<date>/AI模型与Agent日报-<date>.docx`；
-3. 复制 Word 到桌面，并更新 `AI模型与Agent日报-最新.docx`；
-4. 更新 `docs/` 首页和 `docs/<date>/` 日期页，以及图表、数据、Word 副本；
-5. 写入 `reports/<date>/manifest.json`。
-
-如果只是调整渲染，不要改 `docs/` 的 HTML/CSS 再发布；改数据或 skill 脚本后重跑生成。
-
-### 7. 检查
-
-```powershell
-& $PY "$SKILL/scripts/radar.py" verify --config "$REPO/config.json" --date $DATE
-```
-
-检查报告和图表是否齐全、页面是否生成。若用户要求视觉检查，使用当前会话可用的文档渲染能力查看 Word 的封面、图表页和表格页；不要把未渲染说成已检查。
-
-### 8. 发布 GitHub
-
-先确认环境变量中有 GitHub 凭据，不要把 token 写进文件或聊天。然后运行：
-
-```powershell
-& $PY "$SKILL/scripts/radar.py" publish --config "$REPO/config.json"
-```
-
-发布逻辑：
-
-- `github.auto_create: true` 时，如果仓库不存在，会用 token 对应的账号创建 `github.repo`，默认公开；
-- 推送到 `github.branch`（默认 `main`），不强制推送；远端冲突会尝试 rebase，冲突时停止；
-- `github.pages: true` 时启用 `docs/` 为 Pages 源；
-- 推送前会扫描明显的 GitHub token 文本，发现后中止；
-- 如果只有本地成果、没有发布成功，要如实报告，不要声称已上传。
-
-`run --publish` 可以一步完成，但发布失败时本地产物仍然保留，退出码为 3。用户还没有配置 token 时，先交付本地 Word 和 `publish` 的下一步，不要反复索要凭据。
+读取 `GITHUB_TOKEN` / `GH_TOKEN` 或 Git Credential Manager。不要把 token 写进文件或聊天。`auto_create` 会创建公开仓库，`pages` 会启用 `docs/`；推送前会扫描明显 token 文本。没凭据时先交付本地 Word，并说明阻塞。
 
 ## 质量红线
 
-- **可追溯**：每个模型、版本对比、Agent 和摘要高亮都要有来源；社区条目要有原始 URL。
-- **不比较不同口径**：同一基准只有在版本、工具设置、评分方式一致时才能直接比较。厂报与独立测评要标明，不能混在一起做排名。
-- **价格和上下文要标口径**：价格注明 USD / 百万 tokens、输入/输出、公开标价日期；上下文注明 advertised 或 effective；缓存/批处理/阶梯价不能忽略。
-- **不编造**：未披露写“未披露”，不要补数字；没有数据时宁可不生成对应图表。
-- **版权与隐私**：社区只引用短句并链接原文；不复制长文、视频字幕或个人信息。
-- **样本意识**：每个平台显示样本量；小样本、登录墙、时间窗差异写进 `warnings`。
-- **不夸大趋势**：版本提升和价格变化是描述，不是因果结论；不把基准分数宣传为“全面超越”。
+- 只比最新版本；不把上一代混进图表。
+- 明确区分第三方能力指数与单项测试；不要跨 harness 直接排名。
+- 价格写明 USD / 百万 tokens、输入/输出、标准价；不把闲时/缓存价混入标准价。
+- 缺失值不补 0；来源必须能回溯。
+- 少文字：结论控制在 3 条左右；不要写长模型介绍、客户案例或重复背景。
+- 不为“更新”而堆版本；没有新版本时，明确说明仍按最新可用版本比较。
+- 演示数据要标 `demo: true`，不能冒充真实日报。
 
-## 可选资源
+## 可选：完整日报模式
 
-按需读取，不要一次全部加载：
+用户明确要求 Agent 最新进展、社区口碑、旧版本/版本对比或长报告时：
 
-| 何时 | 读取 |
-| --- | --- |
-| 找官方公告、评测榜、平台搜索入口或查询模板 | `references/sources.md` |
-| 填 JSON、核对字段、判断数据类型 | `references/data-schema.md` |
-| 给社区内容定情绪、判断基准和价格是否可比 | `references/editorial.md` |
-| 配置 token、GitHub Pages、首次运行、后续自动化 | `references/operations.md` |
+1. 把 `config.json` 的 `report_style` 改为 `full`；
+2. 按 `references/sources.md` 与 `references/editorial.md` 收集；
+3. 增加 `agent_updates`、`agent_matrix`、`community.items`、`version_comparisons`；
+4. 再执行 `validate`、`run`。完整模式的 Word 名称是 `AI模型与Agent日报-<date>.docx`。
 
-## 完成标准
-
-- `validate` 无错误；
-- `verify` 显示报告、图表、首页、日期页均存在；
-- Word 已复制到桌面（用户要求时）并且路径可读；
-- 给出图表数量、样本量、平台覆盖、Word 路径；
-- 如果发布：给出仓库 URL、commit URL、Pages URL；如果没发布：说明确切阻塞原因和下一步；
-- 如果报告基于演示或部分数据，明确标注，不把它当作完整当日事实。
+更细的来源、字段、情绪规则、发布和排错见 `references/`。

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T08:39:37+08:00",
+  "report_style": "dashboard",
+  "report": "D:\\harness\\ai-model-radar\\reports\\2026-12-29\\最新模型能力对比-2026-12-29.docx",
+  "data": "D:\\harness\\ai-model-radar\\data\\2026-12-29.json",
+  "charts": [
+    "dashboard-heatmap.png",
+    "dashboard-radar.png",
+    "dashboard-price.png"
+  ],
+  "warnings": [
+    "LLM Stats 能力指数为第三方聚合；部分基准为厂商自报或不同 harness，跨列不宜直接换算。",
+    "价格为公开 API 标价，缓存、批处理、阶梯与促销会让实际成本不同。"
+  ],
+  "demo": false
+}

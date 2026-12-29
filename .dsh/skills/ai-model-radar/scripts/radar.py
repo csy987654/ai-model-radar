@@ -143,9 +143,15 @@ def _build(
     *,
     desktop: bool,
 ) -> dict[str, Any]:
-    from charts import make_charts
-    from site_builder import build_site
-    from word_report import build_word
+    report_style = str(config.get("report_style") or "full").lower()
+    if report_style == "dashboard":
+        from dashboard_charts import make_dashboard_charts
+        from dashboard_report import build_dashboard_word
+        from dashboard_site import build_dashboard_site
+    else:
+        from charts import make_charts
+        from site_builder import build_site
+        from word_report import build_word
 
     raw = read_json(data_path)
     if not isinstance(raw, dict):
@@ -175,19 +181,32 @@ def _build(
     charts_dir.mkdir(parents=True, exist_ok=True)
     docs_dir.mkdir(parents=True, exist_ok=True)
 
-    charts = make_charts(enriched, config, charts_dir, report_date=date)
-    enriched["_charts"] = charts
-
-    word_path = reports_dir / f"AI模型与Agent日报-{date}.docx"
-    build_word(
-        enriched,
-        out_path=word_path,
-        charts=charts,
-        charts_dir=charts_dir,
-        config=config,
-        warnings=validation_warnings,
-        generated_at=generated_at,
-    )
+    if report_style == "dashboard" and raw.get("dashboard"):
+        charts = make_dashboard_charts(enriched, config, charts_dir, report_date=date)
+        enriched["_charts"] = charts
+        word_path = reports_dir / f"最新模型能力对比-{date}.docx"
+        build_dashboard_word(
+            enriched,
+            out_path=word_path,
+            charts=charts,
+            charts_dir=charts_dir,
+            config=config,
+            warnings=validation_warnings,
+        )
+    else:
+        report_style = "full"
+        charts = make_charts(enriched, config, charts_dir, report_date=date)
+        enriched["_charts"] = charts
+        word_path = reports_dir / f"AI模型与Agent日报-{date}.docx"
+        build_word(
+            enriched,
+            out_path=word_path,
+            charts=charts,
+            charts_dir=charts_dir,
+            config=config,
+            warnings=validation_warnings,
+            generated_at=generated_at,
+        )
 
     # Copy web assets. The dated HTML page and the root (latest) page share these.
     assets_date = docs_dir / "assets" / "charts" / date
@@ -207,6 +226,7 @@ def _build(
     manifest = {
         "date": date,
         "generated_at": generated_at,
+        "report_style": report_style,
         "report": str(word_path),
         "data": str(data_path),
         "charts": [chart.get("filename") for chart in charts],
@@ -227,30 +247,51 @@ def _build(
 
     # Build dated page first so that the archive can include it.
     archive_for_page = _archive_entries(config, include_date=date)
-    build_site(
-        enriched,
-        out_path=docs_dir / date / "index.html",
-        prefix="../",
-        is_latest=False,
-        config=config,
-        archive=archive_for_page,
-    )
-    build_site(
-        enriched,
-        out_path=docs_dir / "index.html",
-        prefix="",
-        is_latest=True,
-        config=config,
-        archive=archive_for_page,
-    )
+    if report_style == "dashboard":
+        build_dashboard_site(
+            enriched,
+            out_path=docs_dir / date / "index.html",
+            prefix="../",
+            config=config,
+            archive=archive_for_page,
+        )
+        build_dashboard_site(
+            enriched,
+            out_path=docs_dir / "index.html",
+            prefix="",
+            config=config,
+            archive=archive_for_page,
+        )
+    else:
+        build_site(
+            enriched,
+            out_path=docs_dir / date / "index.html",
+            prefix="../",
+            is_latest=False,
+            config=config,
+            archive=archive_for_page,
+        )
+        build_site(
+            enriched,
+            out_path=docs_dir / "index.html",
+            prefix="",
+            is_latest=True,
+            config=config,
+            archive=archive_for_page,
+        )
     write_json(docs_dir / "data" / "index.json", {"reports": archive_for_page})
 
     desktop_files: list[Path] = []
     if desktop and config.get("desktop", {}).get("enabled", True):
+        default_alias = (
+            "最新模型能力对比-最新.docx"
+            if report_style == "dashboard"
+            else "AI模型与Agent日报-最新.docx"
+        )
         desktop_files = copy_to_desktop(
             word_path,
             config,
-            alias=str(config.get("desktop", {}).get("latest_alias") or "AI模型与Agent日报-最新.docx"),
+            alias=str(config.get("desktop", {}).get("latest_alias") or default_alias),
         )
 
     print(f"构建完成：{date}")
@@ -347,11 +388,13 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     config = _config(args)
     date = _date(args, config)
     data_path = path_from_config(config, "data") / f"{date}.json"
-    report_path = (
-        path_from_config(config, "reports")
-        / date
-        / f"AI模型与Agent日报-{date}.docx"
+    report_style = str(config.get("report_style") or "full").lower()
+    report_name = (
+        f"最新模型能力对比-{date}.docx"
+        if report_style == "dashboard"
+        else f"AI模型与Agent日报-{date}.docx"
     )
+    report_path = path_from_config(config, "reports") / date / report_name
     charts_path = path_from_config(config, "charts") / date
     docs_index = path_from_config(config, "docs") / "index.html"
     dated_index = path_from_config(config, "docs") / date / "index.html"

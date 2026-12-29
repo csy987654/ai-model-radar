@@ -1,12 +1,14 @@
 # Data schema
 
-The source of truth is `data/<date>.json`. The full working example is `examples/sample_data.json`; use it as the template. The validator in `scripts/validate_data.py` is authoritative when this document and the example disagree.
+The source of truth is `data/<date>.json`. The current dashboard example is `data/2026-12-29.json`; the full-mode example is `examples/sample_data.json`. The validator in `scripts/validate_data.py` is authoritative when this document and the examples disagree.
 
 ## Top level
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `date` | `YYYY-MM-DD` | yes | Report date in `config.timezone`. Must equal `--date`. |
+| `scope` | string | no | Set to `models` for the compact dashboard; community coverage warnings are skipped. |
+| `dashboard` | object | no | Required for `report_style: dashboard`. See “Dashboard mode” below. |
 | `demo` | boolean | no | `true` marks fictional or illustrative data. Avoid publishing demo data as real news. |
 | `window` | object | no | `{ "from": "YYYY-MM-DD", "to": "YYYY-MM-DD" }` collection window. |
 | `highlights` | array | recommended | 3–5 items. Each has `title`, `detail`, optional `why_it_matters`, `kind`, `source_ids`. |
@@ -21,6 +23,39 @@ The source of truth is `data/<date>.json`. The full working example is `examples
 | `generated_at` | ISO timestamp | no | Filled by the build if missing. |
 
 `kind` in a highlight is one of `model`, `agent`, `benchmark`, `community`, `policy`, `other`.
+
+## Dashboard mode
+
+The default concise report is driven by this object. It must contain exactly the five latest focus models and the six metrics used for the heatmap and radar.
+
+```json
+{
+  "title": "最新模型能力对比",
+  "subtitle": "DeepSeek · Claude · OpenAI · Kimi · Gemini",
+  "model_order": ["model-a", "model-b", "model-c", "model-d", "model-e"],
+  "price_basis": "USD / 百万 tokens（输入 / 输出）",
+  "metrics": [
+    {
+      "id": "overall",
+      "label": "综合",
+      "group": "LLM Stats 能力指数",
+      "unit": "index",
+      "source_id": "S7",
+      "values": {"model-a": 60.1, "model-b": 55.7}
+    }
+  ],
+  "takeaways": ["一句短结论", "一句短结论", "一句短结论"]
+}
+```
+
+- `model_order` controls card, heatmap and radar order. Sort by the overall score unless the user asks otherwise.
+- `metrics` is the chart source. The current default uses four `LLM Stats 能力指数` metrics (overall, reasoning, coding, agents) and two public tests (`Terminal-Bench 4.1`, `Terminal-Bench-Science 0.1`).
+- Each metric has a unique `id`, a short `label`, a `group`, `unit`, `source_id` and a `values` map keyed by model id. Every value should be a number; do not include null/zero for missing data.
+- `takeaways` should be three short data-backed statements. No long narrative.
+- The `highlights` array can repeat the three takeaways for tooling compatibility, but the dashboard renderer uses `dashboard.takeaways`.
+- In dashboard mode, `agent_updates`, `version_comparisons` and `community.items` are empty and no community coverage warnings are emitted (`scope: "models"`).
+- Prices live in each model’s `specs` (`input_price_usd_per_m`, `output_price_usd_per_m`) and are used by both the cards and the price chart.
+- `price_basis` is a display hint; keep it consistent with the values.
 
 ## Sources
 

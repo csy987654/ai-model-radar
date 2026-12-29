@@ -284,10 +284,12 @@ def fmt_tokens(value: Any) -> str:
     except (TypeError, ValueError):
         return "—"
     if number >= 1_000_000:
-        return f"{number / 1_000_000:g}M"
+        value = f"{number / 1_000_000:.2f}".rstrip("0").rstrip(".")
+        return f"{value}M"
     if number >= 1_000:
-        return f"{number / 1_000:g}K"
-    return str(number)
+        value = f"{number / 1_000:.1f}".rstrip("0").rstrip(".")
+        return f"{value}K"
+    return f"{number:g}"
 
 
 def fmt_price(value: Any) -> str:

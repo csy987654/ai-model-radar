@@ -5,13 +5,13 @@
 From the repository root:
 
 ```powershell
-& $PY ".dsh\skills\ai-model-radar\scripts\radar.py" run --date 2026-12-28
+& $PY ".dsh\skills\ai-model-radar\scripts\radar.py" run --date 2026-12-29
 ```
 
-This validates `data/2026-12-28.json`, generates charts + Word + Pages content, and copies the Word file to the desktop. Add `--publish` only when GitHub credentials are ready:
+This validates `data/2026-12-29.json`, generates the dashboard charts + 2-page Word + Pages content, and copies the Word file to the desktop. Add `--publish` only when GitHub credentials are ready:
 
 ```powershell
-& $PY ".dsh\skills\ai-model-radar\scripts\radar.py" run --date 2026-12-28 --publish
+& $PY ".dsh\skills\ai-model-radar\scripts\radar.py" run --date 2026-12-29 --publish
 ```
 
 If publishing fails, the local report is already complete. You can retry without rebuilding:
@@ -22,9 +22,10 @@ If publishing fails, the local report is already complete. You can retry without
 
 ## Where the Word file goes
 
-- Source of truth: `reports/<date>/AI模型与Agent日报-<date>.docx`
-- Desktop copy: `Desktop/AI模型与Agent日报-<date>.docx`
-- Convenience alias: `Desktop/AI模型与Agent日报-最新.docx`
+- Source of truth (dashboard mode): `reports/<date>/最新模型能力对比-<date>.docx`
+- Desktop copy: `Desktop/最新模型能力对比-<date>.docx`
+- Convenience alias: `Desktop/最新模型能力对比-最新.docx`
+- Full-mode source: `reports/<date>/AI模型与Agent日报-<date>.docx`
 - Override `desktop.dir` in `config.json` if the desktop is redirected (for example to OneDrive). Set `desktop.enabled` to `false` to skip the copy.
 
 The path is resolved with the current Windows user profile; if the desktop is in OneDrive, set the full path explicitly.

@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "scope": "models",
+  "window": {
+    "from": "2026-12-11",
+    "to": "2026-12-29"
+  },
+  "dashboard": {
+    "title": "最新模型能力对比",
+    "subtitle": "DeepSeek · Claude · OpenAI · Kimi · Gemini",
+    "model_order": [
+      "claude-opus-5-6",
+      "gpt-6-3-astra",
+      "gemini-helium",
+      "kimi-k3-2-flash",
+      "deepseek-v4-1-flash"
+    ],
+    "price_basis": "USD / 百万 tokens（输入 / 输出）",
+    "metrics": [
+      {
+        "id": "overall",
+        "label": "综合",
+        "group": "LLM Stats 能力指数",
+        "unit": "index",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 60.1,
+          "gpt-6-3-astra": 55.7,
+          "gemini-helium": 50.5,
+          "kimi-k3-2-flash": 47.7,
+          "deepseek-v4-1-flash": 44.6
+        }
+      },
+      {
+        "id": "reasoning",
+        "label": "推理",
+        "group": "LLM Stats 能力指数",
+        "unit": "index",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 57.8,
+          "gpt-6-3-astra": 52.6,
+          "gemini-helium": 50.8,
+          "kimi-k3-2-flash": 47.7,
+          "deepseek-v4-1-flash": 45.1
+        }
+      },
+      {
+        "id": "coding",
+        "label": "编码",
+        "group": "LLM Stats 能力指数",
+        "unit": "index",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 42.7,
+          "gpt-6-3-astra": 42.0,
+          "gemini-helium": 32.4,
+          "kimi-k3-2-flash": 24.3,
+          "deepseek-v4-1-flash": 28.5
+        }
+      },
+      {
+        "id": "agents",
+        "label": "Agent",
+        "group": "LLM Stats 能力指数",
+        "unit": "index",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 44.4,
+          "gpt-6-3-astra": 42.4,
+          "gemini-helium": 37.5,
+          "kimi-k3-2-flash": 32.9,
+          "deepseek-v4-1-flash": 32.9
+        }
+      },
+      {
+        "id": "terminal_bench_4_1",
+        "label": "Terminal 4.1",
+        "group": "公开测试",
+        "unit": "%",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 73.0,
+          "gpt-6-3-astra": 67.3,
+          "gemini-helium": 60.0,
+          "kimi-k3-2-flash": 57.1,
+          "deepseek-v4-1-flash": 61.1
+        }
+      },
+      {
+        "id": "terminal_bench_science_0_1",
+        "label": "TB-Science",
+        "group": "公开测试",
+        "unit": "%",
+        "source_id": "S7",
+        "values": {
+          "claude-opus-5-6": 79.3,
+          "gpt-6-3-astra": 78.9,
+          "gemini-helium": 61.0,
+          "kimi-k3-2-flash": 33.3,
+          "deepseek-v4-1-flash": 46.5
+        }
+      }
+    ],
+    "takeaways": [
+      "Claude Opus 5.6 六项第一，价格 $4 / $20；GPT-6.3 Astra 综合第二，但价格最高（$8 / $40）。",
+      "GPT-6.3 Astra 科学 Agent 测试 78.9，与 Claude 的 79.3 几乎打平。",
+      "DeepSeek 与 Kimi 同为最低价（$0.30 / $1.20）；Gemini Helium 位于中间价位（$1.50 / $7.50）。"
+    ]
+  },
+  "highlights": [
+    {
+      "title": "Claude Opus 5.6 六项第一",
+      "detail": "综合、推理、编码、Agent 指数以及 Terminal-Bench 4.1、TB-Science 均为组内第一。",
+      "kind": "model",
+      "source_ids": [
+        "S3",
+        "S7"
+      ]
+    },
+    {
+      "title": "科学 Agent 测试：Claude 与 GPT 几乎并列",
+      "detail": "Terminal-Bench-Science 0.1：Claude 79.3，GPT 78.9；其余三款为 33.3–61.0。",
+      "kind": "benchmark",
+      "source_ids": [
+        "S7"
+      ]
+    },
+    {
+      "title": "DeepSeek 与 Kimi 处最低价格带",
+      "detail": "两者均为输入 $0.30、输出 $1.20 / 百万 tokens；DeepSeek 空闲时段另有半价。",
+      "kind": "model",
+      "source_ids": [
+        "S2",
+        "S5",
+        "S7"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "DeepSeek-V4.1-Flash-1214 更新说明",
+      "publisher": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "更新日志"
+    },
+    {
+      "id": "S2",
+      "title": "DeepSeek 模型与价格",
+      "publisher": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "published_at": "2026-12-14",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "zh",
+      "notes": "百万 tokens 标价；高峰/空闲时段"
+    },
+    {
+      "id": "S3",
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "published_at": "2026-12-21",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "官方发布与基准表"
+    },
+    {
+      "id": "S4",
+      "title": "OpenAI model release notes — GPT-6.3 Astra",
+      "publisher": "OpenAI",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "published_at": "2026-12-11",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "API release note"
+    },
+    {
+      "id": "S5",
+      "title": "Meet Kimi K3.2 Flash",
+      "publisher": "Moonshot AI",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "published_at": "2026-12-22",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "发布、价格与定位"
+    },
+    {
+      "id": "S6",
+      "title": "Gemini Helium — Model Card",
+      "publisher": "Google DeepMind",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "published_at": "2026-12-18",
+      "retrieved_at": "2026-12-29",
+      "source_type": "official",
+      "lang": "en",
+      "notes": "模型卡"
+    },
+    {
+      "id": "S7",
+      "title": "LLM Stats — model pages, capability indexes and benchmark comparisons",
+      "publisher": "LLM Stats",
+      "url": "https://llm-stats.com/leaderboards/llm-leaderboard",
+      "published_at": "2026-12-29",
+      "retrieved_at": "2026-12-29",
+      "source_type": "independent",
+      "lang": "en",
+      "notes": "第三方聚合；能力指数、基准与价格"
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "vendor": "Anthropic",
+      "region": "international",
+      "release_date": "2026-12-21",
+      "is_new": true,
+      "access": "api",
+      "summary": "当前组内综合与编码第一。",
+      "source_ids": [
+        "S3",
+        "S7"
+      ],
+      "specs": {
+        "context_tokens": 1000000,
+        "max_output_tokens": 128000,
+        "input_price_usd_per_m": 4.0,
+        "output_price_usd_per_m": 20.0,
+        "multimodal": [
+          "text",
+          "image"
+        ],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "score": 73.0,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "score": 79.3,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "region": "international",
+      "release_date": "2026-12-11",
+      "is_new": true,
+      "access": "api",
+      "summary": "综合与推理第二；价格最高。",
+      "source_ids": [
+        "S4",
+        "S7"
+      ],
+      "specs": {
+        "context_tokens": 1050000,
+        "max_output_tokens": 128000,
+        "input_price_usd_per_m": 8.0,
+        "output_price_usd_per_m": 40.0,
+        "multimodal": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "score": 67.3,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "score": 78.9,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        }
+      ]
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "vendor": "Google",
+      "region": "international",
+      "release_date": "2026-12-18",
+      "is_new": true,
+      "access": "api",
+      "summary": "中间价位，综合第三。",
+      "source_ids": [
+        "S6",
+        "S7"
+      ],
+      "specs": {
+        "context_tokens": 1048576,
+        "max_output_tokens": 1048576,
+        "input_price_usd_per_m": 1.5,
+        "output_price_usd_per_m": 7.5,
+        "multimodal": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "score": 60.0,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "score": 61.0,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "vendor": "Moonshot AI",
+      "region": "cn",
+      "release_date": "2026-12-22",
+      "is_new": true,
+      "access": "api",
+      "summary": "最新 Flash 版本；速度与成本优先。",
+      "source_ids": [
+        "S5",
+        "S7"
+      ],
+      "specs": {
+        "context_tokens": 1048576,
+        "max_output_tokens": 1048576,
+        "input_price_usd_per_m": 0.3,
+        "output_price_usd_per_m": 1.2,
+        "multimodal": [
+          "text",
+          "image",
+          "video"
+        ],
+        "open_weights": false,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "score": 57.1,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "score": 33.3,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "vendor": "DeepSeek",
+      "region": "cn",
+      "release_date": "2026-12-14",
+      "is_new": true,
+      "access": "open_weights",
+      "summary": "最新 Flash 版本；开源权重、低价格。",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "specs": {
+        "context_tokens": 1048576,
+        "max_output_tokens": 393216,
+        "input_price_usd_per_m": 0.3,
+        "output_price_usd_per_m": 1.2,
+        "multimodal": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "open_weights": true,
+        "tool_use": true,
+        "reasoning": true
+      },
+      "benchmarks": [
+        {
+          "name": "Terminal-Bench 4.1",
+          "score": 61.1,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        },
+        {
+          "name": "Terminal-Bench-Science 0.1",
+          "score": 46.5,
+          "unit": "%",
+          "source_id": "S7",
+          "source_type": "independent",
+          "setting": "agentic"
+        }
+      ]
+    }
+  ],
+  "version_comparisons": [],
+  "agent_updates": [],
+  "community": {
+    "items": []
+  },
+  "methodology": {
+    "选型": "各厂商截至 2026-12-29 最新公开模型版本。",
+    "能力指数": "综合/推理/编码/Agent 为 LLM Stats 第三方聚合指数。",
+    "测试": "Terminal-Bench 4.1 与 Terminal-Bench-Science 0.1 为公开 agent 测试；不同 harness 可能有差异。",
+    "价格": "USD / 百万 tokens；DeepSeek 有高峰/空闲时段价格，此处使用标准价。"
+  },
+  "warnings": [
+    "LLM Stats 能力指数为第三方聚合；部分基准为厂商自报或不同 harness，跨列不宜直接换算。",
+    "价格为公开 API 标价，缓存、批处理、阶梯与促销会让实际成本不同。"
+  ],
+  "generated_at": "2026-12-29T08:39:37+08:00"
+}
