@@ -2,6 +2,9 @@
 
 一个可复用的 DeepSeek Harness skill：对比 **DeepSeek / Claude / OpenAI / Kimi / Gemini** 的最新版本，用 2 页横版 Word 展示能力矩阵、能力画像和价格，并同步生成 GitHub Pages。
 
+- 在线报告：<https://csy987654.github.io/ai-model-radar/>
+- GitHub 仓库：<https://github.com/csy987654/ai-model-radar>
+
 当前仓库的 `2026-12-29` 报告是真实公开数据（官方发布页 + LLM Stats，抓取于 2026-12-29），不是昨天的虚构演示数据。演示数据集仍保留在 `examples/sample_data.json`，仅供完整模式测试。
 
 ## 当前默认报告
@@ -134,7 +137,7 @@ reports/<date>/AI模型与Agent日报-<date>.docx
 ## 已知限制 / 待办
 
 - 当前是手动生成，没有开启每日自动调度。
-- GitHub 上传还未完成：本机缺少可用的 GitHub token，Chrome 里也没有安装 BrowserSkill 扩展，因此不能直接借用浏览器登录态。
-- 首次上传需要配置 token / GCM，或安装 BrowserSkill 扩展后让 Agent 在浏览器会话中完成授权。
+- GitHub 首次发布已完成（仓库与 Pages 均已在线）；后续推送使用 Git Credential Manager 中保存的 GitHub 凭据。
+- 如果换机器或凭据失效，重新配置 `GITHUB_TOKEN` / `GH_TOKEN` 或运行 `git credential-manager github login`。
 - 价格与能力分数来自公开页面，抓取时间和第三方数据更新会有延迟；报告会保留来源与抓取日期。
 - Word 视觉检查使用 LibreOffice 渲染；网页只做了结构检查，未做浏览器截图检查。
